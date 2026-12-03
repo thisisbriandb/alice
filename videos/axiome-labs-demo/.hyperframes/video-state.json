@@ -368,7 +368,6 @@
         {
           "id": "6236e2e1-d8c1-4330-b338-310cc765c6fd",
           "scope": "project",
-          "report": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/checks/6236e2e1-d8c1-4330-b338-310cc765c6fd.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -398,14 +397,15 @@
           "revision": "cca1d4b7-c30e-415d-b07f-d72bf0cce3f3",
           "inputFingerprint": "a5ff720f14c4618679df7c251d702b02bfc4097ea35924661d629397a34a1217",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         }
       ],
       "ff6c2f99-0643-4935-b5e9-cc0c33b04360": [
         {
           "id": "ab64687e-96c2-46c2-b0d5-74d07797e043",
           "scope": "project",
-          "report": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/checks/ab64687e-96c2-46c2-b0d5-74d07797e043.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -435,14 +435,15 @@
           "revision": "ff6c2f99-0643-4935-b5e9-cc0c33b04360",
           "inputFingerprint": "d452815e290060429738c517415569d98f9adbb5b217097d6270ce9179ce9e82",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         }
       ],
       "1249571e-9303-4eeb-ba7f-dd840dd0b47c": [
         {
           "id": "8e8a521b-fe9c-4c7b-9eaf-45a44c8d8afa",
           "scope": "project",
-          "report": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/checks/8e8a521b-fe9c-4c7b-9eaf-45a44c8d8afa.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -472,7 +473,9 @@
           "revision": "1249571e-9303-4eeb-ba7f-dd840dd0b47c",
           "inputFingerprint": "f08c9a14425e3ed1d6cb12030df424088d188117ef4217844607a1d858cbd3e6",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         }
       ]
     },
@@ -585,16 +588,12 @@
     ]
   },
   "snapshots": {
-    "latest": {
-      "revision": "0121e5c8-17f7-488c-872d-ba0c595931a3",
-      "id": "d1db14de-996b-4088-b5ec-f3f6238590ed-4"
-    },
+    "latest": null,
     "revisions": {
       "b23e422b-d897-4df1-bcb7-74383fd8553d": [
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-0",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-00-at-0.3s.png",
           "time": 0.3,
           "metadata": {
             "width": 1920,
@@ -609,12 +608,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-1",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-01-at-2.2s.png",
           "time": 2.2,
           "metadata": {
             "width": 1920,
@@ -629,12 +629,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-2",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-02-at-4s.png",
           "time": 4,
           "metadata": {
             "width": 1920,
@@ -649,12 +650,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-3",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-03-at-4.6s.png",
           "time": 4.6,
           "metadata": {
             "width": 1920,
@@ -669,12 +671,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-4",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-04-at-8.5s.png",
           "time": 8.5,
           "metadata": {
             "width": 1920,
@@ -689,12 +692,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-5",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-05-at-13.6s.png",
           "time": 13.6,
           "metadata": {
             "width": 1920,
@@ -709,12 +713,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-6",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-06-at-22s.png",
           "time": 22,
           "metadata": {
             "width": 1920,
@@ -729,12 +734,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-7",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-07-at-27s.png",
           "time": 27,
           "metadata": {
             "width": 1920,
@@ -749,12 +755,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-8",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-08-at-30.6s.png",
           "time": 30.6,
           "metadata": {
             "width": 1920,
@@ -769,12 +776,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-9",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-09-at-31.9s.png",
           "time": 31.9,
           "metadata": {
             "width": 1920,
@@ -789,12 +797,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-10",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-10-at-34.4s.png",
           "time": 34.4,
           "metadata": {
             "width": 1920,
@@ -809,12 +818,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-11",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-11-at-37.5s.png",
           "time": 37.5,
           "metadata": {
             "width": 1920,
@@ -829,12 +839,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-12",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-12-at-42s.png",
           "time": 42,
           "metadata": {
             "width": 1920,
@@ -849,12 +860,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-13",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-13-at-45.2s.png",
           "time": 45.2,
           "metadata": {
             "width": 1920,
@@ -869,12 +881,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-14",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-14-at-47s.png",
           "time": 47,
           "metadata": {
             "width": 1920,
@@ -889,12 +902,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-15",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-15-at-48.8s.png",
           "time": 48.8,
           "metadata": {
             "width": 1920,
@@ -909,12 +923,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-16",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-16-at-49.9s.png",
           "time": 49.9,
           "metadata": {
             "width": 1920,
@@ -929,12 +944,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-17",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-17-at-50.6s.png",
           "time": 50.6,
           "metadata": {
             "width": 1920,
@@ -949,12 +965,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-18",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-18-at-53s.png",
           "time": 53,
           "metadata": {
             "width": 1920,
@@ -969,12 +986,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-19",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-19-at-57s.png",
           "time": 57,
           "metadata": {
             "width": 1920,
@@ -989,12 +1007,13 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "cd289ca6-bf60-498a-9aa8-d8fecd46e051-20",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/37f8dc7d-2dae-4291-89d8-56369177cd3c/frame-20-at-59.75s.png",
           "time": 59.75,
           "metadata": {
             "width": 1920,
@@ -1009,14 +1028,15 @@
           "revision": "b23e422b-d897-4df1-bcb7-74383fd8553d",
           "inputFingerprint": "c3a65386b315346f8d76e934ec7b72189b60aec781a0ee40f6c0ea0ae2daa713",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         }
       ],
       "5bc0a74b-6388-4894-8660-d10eb9bcc5cd": [
         {
           "scope": "full",
           "id": "2a126f4b-f8e9-4d74-8e68-f4f7f4b31f68-0",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/b6eabe72-1d93-4110-8df9-ccaaa71bb25d/frame-00-at-13.6s.png",
           "time": 13.6,
           "metadata": {
             "width": 1920,
@@ -1031,12 +1051,13 @@
           "revision": "5bc0a74b-6388-4894-8660-d10eb9bcc5cd",
           "inputFingerprint": "a43b0f77aa071a97fcd18b8541c842ab29891b121e16b9c92c9edd09dcfac9d3",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "2a126f4b-f8e9-4d74-8e68-f4f7f4b31f68-1",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/b6eabe72-1d93-4110-8df9-ccaaa71bb25d/frame-01-at-33.6s.png",
           "time": 33.6,
           "metadata": {
             "width": 1920,
@@ -1051,12 +1072,13 @@
           "revision": "5bc0a74b-6388-4894-8660-d10eb9bcc5cd",
           "inputFingerprint": "a43b0f77aa071a97fcd18b8541c842ab29891b121e16b9c92c9edd09dcfac9d3",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "2a126f4b-f8e9-4d74-8e68-f4f7f4b31f68-2",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/b6eabe72-1d93-4110-8df9-ccaaa71bb25d/frame-02-at-36s.png",
           "time": 36,
           "metadata": {
             "width": 1920,
@@ -1071,12 +1093,13 @@
           "revision": "5bc0a74b-6388-4894-8660-d10eb9bcc5cd",
           "inputFingerprint": "a43b0f77aa071a97fcd18b8541c842ab29891b121e16b9c92c9edd09dcfac9d3",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "2a126f4b-f8e9-4d74-8e68-f4f7f4b31f68-3",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/b6eabe72-1d93-4110-8df9-ccaaa71bb25d/frame-03-at-38s.png",
           "time": 38,
           "metadata": {
             "width": 1920,
@@ -1091,12 +1114,13 @@
           "revision": "5bc0a74b-6388-4894-8660-d10eb9bcc5cd",
           "inputFingerprint": "a43b0f77aa071a97fcd18b8541c842ab29891b121e16b9c92c9edd09dcfac9d3",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "2a126f4b-f8e9-4d74-8e68-f4f7f4b31f68-4",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/b6eabe72-1d93-4110-8df9-ccaaa71bb25d/frame-04-at-42.5s.png",
           "time": 42.5,
           "metadata": {
             "width": 1920,
@@ -1111,12 +1135,13 @@
           "revision": "5bc0a74b-6388-4894-8660-d10eb9bcc5cd",
           "inputFingerprint": "a43b0f77aa071a97fcd18b8541c842ab29891b121e16b9c92c9edd09dcfac9d3",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "2a126f4b-f8e9-4d74-8e68-f4f7f4b31f68-5",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/b6eabe72-1d93-4110-8df9-ccaaa71bb25d/frame-05-at-46.6s.png",
           "time": 46.6,
           "metadata": {
             "width": 1920,
@@ -1131,12 +1156,13 @@
           "revision": "5bc0a74b-6388-4894-8660-d10eb9bcc5cd",
           "inputFingerprint": "a43b0f77aa071a97fcd18b8541c842ab29891b121e16b9c92c9edd09dcfac9d3",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "2a126f4b-f8e9-4d74-8e68-f4f7f4b31f68-6",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/b6eabe72-1d93-4110-8df9-ccaaa71bb25d/frame-06-at-47.6s.png",
           "time": 47.6,
           "metadata": {
             "width": 1920,
@@ -1151,12 +1177,13 @@
           "revision": "5bc0a74b-6388-4894-8660-d10eb9bcc5cd",
           "inputFingerprint": "a43b0f77aa071a97fcd18b8541c842ab29891b121e16b9c92c9edd09dcfac9d3",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "2a126f4b-f8e9-4d74-8e68-f4f7f4b31f68-7",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/b6eabe72-1d93-4110-8df9-ccaaa71bb25d/frame-07-at-48.8s.png",
           "time": 48.8,
           "metadata": {
             "width": 1920,
@@ -1171,12 +1198,13 @@
           "revision": "5bc0a74b-6388-4894-8660-d10eb9bcc5cd",
           "inputFingerprint": "a43b0f77aa071a97fcd18b8541c842ab29891b121e16b9c92c9edd09dcfac9d3",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "2a126f4b-f8e9-4d74-8e68-f4f7f4b31f68-8",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/b6eabe72-1d93-4110-8df9-ccaaa71bb25d/frame-08-at-49.75s.png",
           "time": 49.75,
           "metadata": {
             "width": 1920,
@@ -1191,12 +1219,13 @@
           "revision": "5bc0a74b-6388-4894-8660-d10eb9bcc5cd",
           "inputFingerprint": "a43b0f77aa071a97fcd18b8541c842ab29891b121e16b9c92c9edd09dcfac9d3",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "2a126f4b-f8e9-4d74-8e68-f4f7f4b31f68-9",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/b6eabe72-1d93-4110-8df9-ccaaa71bb25d/frame-09-at-59.75s.png",
           "time": 59.75,
           "metadata": {
             "width": 1920,
@@ -1211,14 +1240,15 @@
           "revision": "5bc0a74b-6388-4894-8660-d10eb9bcc5cd",
           "inputFingerprint": "a43b0f77aa071a97fcd18b8541c842ab29891b121e16b9c92c9edd09dcfac9d3",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         }
       ],
       "ff6c2f99-0643-4935-b5e9-cc0c33b04360": [
         {
           "scope": "full",
           "id": "62605305-ab72-4147-b3f8-33f2cfb72a1d-0",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/b5c7f815-e61d-4ae4-a7bf-a9bcf389a02c/frame-00-at-10.5s.png",
           "time": 10.5,
           "metadata": {
             "width": 1920,
@@ -1233,12 +1263,13 @@
           "revision": "ff6c2f99-0643-4935-b5e9-cc0c33b04360",
           "inputFingerprint": "d452815e290060429738c517415569d98f9adbb5b217097d6270ce9179ce9e82",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "62605305-ab72-4147-b3f8-33f2cfb72a1d-1",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/b5c7f815-e61d-4ae4-a7bf-a9bcf389a02c/frame-01-at-4.8s.png",
           "time": 4.8,
           "metadata": {
             "width": 1920,
@@ -1253,12 +1284,13 @@
           "revision": "ff6c2f99-0643-4935-b5e9-cc0c33b04360",
           "inputFingerprint": "d452815e290060429738c517415569d98f9adbb5b217097d6270ce9179ce9e82",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "62605305-ab72-4147-b3f8-33f2cfb72a1d-2",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/b5c7f815-e61d-4ae4-a7bf-a9bcf389a02c/frame-02-at-5.2s.png",
           "time": 5.2,
           "metadata": {
             "width": 1920,
@@ -1273,12 +1305,13 @@
           "revision": "ff6c2f99-0643-4935-b5e9-cc0c33b04360",
           "inputFingerprint": "d452815e290060429738c517415569d98f9adbb5b217097d6270ce9179ce9e82",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "62605305-ab72-4147-b3f8-33f2cfb72a1d-3",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/b5c7f815-e61d-4ae4-a7bf-a9bcf389a02c/frame-03-at-59.75s.png",
           "time": 59.75,
           "metadata": {
             "width": 1920,
@@ -1293,14 +1326,15 @@
           "revision": "ff6c2f99-0643-4935-b5e9-cc0c33b04360",
           "inputFingerprint": "d452815e290060429738c517415569d98f9adbb5b217097d6270ce9179ce9e82",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         }
       ],
       "8800e247-6f0d-48bb-ab05-e4c05525ced2": [
         {
           "scope": "full",
           "id": "298c8935-e69f-4aad-bc30-f488b7e6d951-0",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/17084ea7-be16-4a15-860d-18d61ba800c0/frame-00-at-2.8s.png",
           "time": 2.8,
           "metadata": {
             "width": 1920,
@@ -1315,12 +1349,13 @@
           "revision": "8800e247-6f0d-48bb-ab05-e4c05525ced2",
           "inputFingerprint": "d8351061b61a68b58054fd3a4ba8a0d4c83b1d34977f1016a1cf14e0eab82532",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "298c8935-e69f-4aad-bc30-f488b7e6d951-1",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/17084ea7-be16-4a15-860d-18d61ba800c0/frame-01-at-8.8s.png",
           "time": 8.8,
           "metadata": {
             "width": 1920,
@@ -1335,12 +1370,13 @@
           "revision": "8800e247-6f0d-48bb-ab05-e4c05525ced2",
           "inputFingerprint": "d8351061b61a68b58054fd3a4ba8a0d4c83b1d34977f1016a1cf14e0eab82532",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "298c8935-e69f-4aad-bc30-f488b7e6d951-2",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/17084ea7-be16-4a15-860d-18d61ba800c0/frame-02-at-24s.png",
           "time": 24,
           "metadata": {
             "width": 1920,
@@ -1355,12 +1391,13 @@
           "revision": "8800e247-6f0d-48bb-ab05-e4c05525ced2",
           "inputFingerprint": "d8351061b61a68b58054fd3a4ba8a0d4c83b1d34977f1016a1cf14e0eab82532",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "298c8935-e69f-4aad-bc30-f488b7e6d951-3",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/17084ea7-be16-4a15-860d-18d61ba800c0/frame-03-at-33.2s.png",
           "time": 33.2,
           "metadata": {
             "width": 1920,
@@ -1375,12 +1412,13 @@
           "revision": "8800e247-6f0d-48bb-ab05-e4c05525ced2",
           "inputFingerprint": "d8351061b61a68b58054fd3a4ba8a0d4c83b1d34977f1016a1cf14e0eab82532",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "298c8935-e69f-4aad-bc30-f488b7e6d951-4",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/17084ea7-be16-4a15-860d-18d61ba800c0/frame-04-at-37s.png",
           "time": 37,
           "metadata": {
             "width": 1920,
@@ -1395,12 +1433,13 @@
           "revision": "8800e247-6f0d-48bb-ab05-e4c05525ced2",
           "inputFingerprint": "d8351061b61a68b58054fd3a4ba8a0d4c83b1d34977f1016a1cf14e0eab82532",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "298c8935-e69f-4aad-bc30-f488b7e6d951-5",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/17084ea7-be16-4a15-860d-18d61ba800c0/frame-05-at-47.6s.png",
           "time": 47.6,
           "metadata": {
             "width": 1920,
@@ -1415,12 +1454,13 @@
           "revision": "8800e247-6f0d-48bb-ab05-e4c05525ced2",
           "inputFingerprint": "d8351061b61a68b58054fd3a4ba8a0d4c83b1d34977f1016a1cf14e0eab82532",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "298c8935-e69f-4aad-bc30-f488b7e6d951-6",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/17084ea7-be16-4a15-860d-18d61ba800c0/frame-06-at-49.9s.png",
           "time": 49.9,
           "metadata": {
             "width": 1920,
@@ -1435,12 +1475,13 @@
           "revision": "8800e247-6f0d-48bb-ab05-e4c05525ced2",
           "inputFingerprint": "d8351061b61a68b58054fd3a4ba8a0d4c83b1d34977f1016a1cf14e0eab82532",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "298c8935-e69f-4aad-bc30-f488b7e6d951-7",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/17084ea7-be16-4a15-860d-18d61ba800c0/frame-07-at-57s.png",
           "time": 57,
           "metadata": {
             "width": 1920,
@@ -1455,12 +1496,13 @@
           "revision": "8800e247-6f0d-48bb-ab05-e4c05525ced2",
           "inputFingerprint": "d8351061b61a68b58054fd3a4ba8a0d4c83b1d34977f1016a1cf14e0eab82532",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "298c8935-e69f-4aad-bc30-f488b7e6d951-8",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/17084ea7-be16-4a15-860d-18d61ba800c0/frame-08-at-59.75s.png",
           "time": 59.75,
           "metadata": {
             "width": 1920,
@@ -1475,14 +1517,15 @@
           "revision": "8800e247-6f0d-48bb-ab05-e4c05525ced2",
           "inputFingerprint": "d8351061b61a68b58054fd3a4ba8a0d4c83b1d34977f1016a1cf14e0eab82532",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         }
       ],
       "0121e5c8-17f7-488c-872d-ba0c595931a3": [
         {
           "scope": "full",
           "id": "d1db14de-996b-4088-b5ec-f3f6238590ed-0",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/7d32e213-ac28-4acc-83a1-1fe7f67f6905/frame-00-at-4s.png",
           "time": 4,
           "metadata": {
             "width": 1920,
@@ -1497,12 +1540,13 @@
           "revision": "0121e5c8-17f7-488c-872d-ba0c595931a3",
           "inputFingerprint": "ff3f098ac6ffe0b3ed767b737be4abd47f942cd4b178cab7353fd7e6ac463e85",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "d1db14de-996b-4088-b5ec-f3f6238590ed-1",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/7d32e213-ac28-4acc-83a1-1fe7f67f6905/frame-01-at-36s.png",
           "time": 36,
           "metadata": {
             "width": 1920,
@@ -1517,12 +1561,13 @@
           "revision": "0121e5c8-17f7-488c-872d-ba0c595931a3",
           "inputFingerprint": "ff3f098ac6ffe0b3ed767b737be4abd47f942cd4b178cab7353fd7e6ac463e85",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "d1db14de-996b-4088-b5ec-f3f6238590ed-2",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/7d32e213-ac28-4acc-83a1-1fe7f67f6905/frame-02-at-47.6s.png",
           "time": 47.6,
           "metadata": {
             "width": 1920,
@@ -1537,12 +1582,13 @@
           "revision": "0121e5c8-17f7-488c-872d-ba0c595931a3",
           "inputFingerprint": "ff3f098ac6ffe0b3ed767b737be4abd47f942cd4b178cab7353fd7e6ac463e85",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "d1db14de-996b-4088-b5ec-f3f6238590ed-3",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/7d32e213-ac28-4acc-83a1-1fe7f67f6905/frame-03-at-57s.png",
           "time": 57,
           "metadata": {
             "width": 1920,
@@ -1557,12 +1603,13 @@
           "revision": "0121e5c8-17f7-488c-872d-ba0c595931a3",
           "inputFingerprint": "ff3f098ac6ffe0b3ed767b737be4abd47f942cd4b178cab7353fd7e6ac463e85",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         },
         {
           "scope": "full",
           "id": "d1db14de-996b-4088-b5ec-f3f6238590ed-4",
-          "image": "/home/user/alice/videos/axiome-labs-demo/.hyperframes/artifacts/snapshots/7d32e213-ac28-4acc-83a1-1fe7f67f6905/frame-04-at-59.75s.png",
           "time": 59.75,
           "metadata": {
             "width": 1920,
@@ -1577,10 +1624,25 @@
           "revision": "0121e5c8-17f7-488c-872d-ba0c595931a3",
           "inputFingerprint": "ff3f098ac6ffe0b3ed767b737be4abd47f942cd4b178cab7353fd7e6ac463e85",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "f594b168-08cd-480a-b7a4-c95f335a7864"
         }
       ]
     },
     "unversioned": []
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "f594b168-08cd-480a-b7a4-c95f335a7864",
+      "completedAt": 1796291876431,
+      "output": "/home/user/alice/videos/axiome-labs-demo/renders/axiome-labs-demo.mp4",
+      "status": "completed",
+      "revision": "7b14192a-b6ac-4c1c-b63f-0cb2800aeea9"
+    },
+    "retainedRevisions": [
+      "7b14192a-b6ac-4c1c-b63f-0cb2800aeea9"
+    ]
+  },
+  "pendingArtifactCleanup": []
 }
