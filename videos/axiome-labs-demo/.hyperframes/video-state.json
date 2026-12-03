@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "2a6a9762-2d3e-4690-b255-458b9cecd44b",
-  "currentRevision": "0121e5c8-17f7-488c-872d-ba0c595931a3",
+  "currentRevision": "7b14192a-b6ac-4c1c-b63f-0cb2800aeea9",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -147,6 +147,10 @@
     "apercu-v1.jpg": {
       "hash": "504dc18a34171239a852861e95a2e6211e762e0aa07c52f02ebe4db9080c7a23",
       "content": "/root/.cache/hyperframes/history/2a6a9762-2d3e-4690-b255-458b9cecd44b/blobs/50/504dc18a34171239a852861e95a2e6211e762e0aa07c52f02ebe4db9080c7a23"
+    },
+    "apercu-v2-geist.jpg": {
+      "hash": "fe798d42463dd8c51cc6ff77c1ced388452362c17b36d72975a004c4d8a020c5",
+      "content": "/root/.cache/hyperframes/history/2a6a9762-2d3e-4690-b255-458b9cecd44b/blobs/fe/fe798d42463dd8c51cc6ff77c1ced388452362c17b36d72975a004c4d8a020c5"
     }
   },
   "revisions": {
@@ -335,6 +339,21 @@
         "storyboard.html": {
           "before": "/root/.cache/hyperframes/history/2a6a9762-2d3e-4690-b255-458b9cecd44b/blobs/d8/d8a8ba98fa75ae1eac62b28377854fd75ba1806f6f7ce16ae5571efe7c78ae5c",
           "after": "/root/.cache/hyperframes/history/2a6a9762-2d3e-4690-b255-458b9cecd44b/blobs/ad/ad50ccebbdca53ad9417452d051d9fcef327e176b85446d189c1667d4f72bf62"
+        }
+      }
+    },
+    "7b14192a-b6ac-4c1c-b63f-0cb2800aeea9": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796291569489,
+      "endedAt": 1796291571492,
+      "files": {
+        "apercu-v2-geist.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/2a6a9762-2d3e-4690-b255-458b9cecd44b/blobs/fe/fe798d42463dd8c51cc6ff77c1ced388452362c17b36d72975a004c4d8a020c5"
         }
       }
     }
