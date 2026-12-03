@@ -20,8 +20,8 @@ enfin le point du logo. Le citron est réservé à la preuve ; il n'apparaît ja
 
 ## Typographie
 
-- **Affiche / sous-titres** : Instrument Serif 400 (romain + italique), 88–150 px.
-  « Une seule question. » en italique.
+- **Affiche / sous-titres** : Geist 600, interlettrage −0,035 em, 92–132 px ; sous-titres
+  secondaires en Geist 400/500. « Une seule question. » se distingue par le vert `forest-2`.
 - **Interface** : Geist 400/500/600 — question 44 px, réponse 34 px / interligne 1.5.
 - **Références** : JetBrains Mono 400/500 — noms de fichiers, « p. 187 », 20–24 px.
 - Typographie française : espace insécable avant « ? : ; » et dans « 2 000 », « 200 mg/L ».

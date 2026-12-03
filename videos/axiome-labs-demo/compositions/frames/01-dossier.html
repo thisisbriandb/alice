@@ -1,8 +1,6 @@
 <template>
   <div id="root" data-composition-id="01-dossier" data-start="0" data-duration="5" data-width="1920" data-height="1080">
     <style>
-      @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2"); font-style: normal; }
-      @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-style: italic; }
       @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono.woff2") format("woff2"); font-weight: 400 500; }
       @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-SemiBold.woff2") format("woff2"); font-weight: 600; }
       #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
@@ -16,9 +14,9 @@
       #root .d-card i { display: block; height: 6px; background: #E6E3DA; border-radius: 3px; margin: 9px 0; }
       #root .d-count { position: absolute; left: 1010px; top: 352px; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 210px; letter-spacing: -0.04em; color: #14201A; line-height: 1; white-space: nowrap; }
       #root .d-count-label { position: absolute; left: 1018px; top: 590px; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #5E6862; white-space: nowrap; }
-      #root .d-sub { position: absolute; left: 0; right: 0; top: 812px; text-align: center; font-family: "Instrument Serif", serif; font-size: 104px; line-height: 1; color: #14201A; white-space: nowrap; }
+      #root .d-sub { position: absolute; left: 0; right: 0; top: 812px; text-align: center; font-family: "Geist", sans-serif; font-weight: 600; font-size: 92px; letter-spacing: -0.035em; line-height: 1; color: #14201A; white-space: nowrap; }
       #root .d-sub span { display: inline-block; opacity: 0; }
-      #root .d-sub em { color: #2C5640; }
+      #root .d-sub em { font-style: normal; color: #2C5640; }
     </style>
 
     <div id="d-stage" class="clip" data-start="0" data-duration="5" data-track-index="0">

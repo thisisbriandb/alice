@@ -30,8 +30,8 @@ Scénario fourni par Briand (03/12/2026), suivi à la lettre :
 
 - Logo : aucun fichier fourni. Wordmark typographique « Axiome Labs » composé pour le film,
   à remplacer par le vrai logo quand il existera.
-- Polices : Instrument Serif (Google Fonts, OFL), Geist (repris des films Alice),
-  JetBrains Mono (Google Fonts, OFL), toutes en local dans assets/fonts.
+- Polices : Geist pour tout le texte (demande de Briand, 03/12/2026, reprise des films Alice),
+  JetBrains Mono (Google Fonts, OFL) pour les noms de fichiers ; en local dans assets/fonts.
 
 ## Customizations
 
