@@ -23,6 +23,11 @@ source à la page près. Pas de voix off : le texte à l'écran porte tout. Brui
   aux noms génériques. Les chiffres (200 mg/L, 10 mg/L, formule du métabisulfite) sont à
   valider avant diffusion.
 
+## Build
+
+- Scènes 2 à 5 construites dans une seule composition (`02-fenetre.html`, 4,5–50,5 s) pour garder la même fenêtre d'un bout à l'autre ; scène 6 dans `03-final.html` (49,6–60 s).
+- Bruitages mixés en une piste par `build_audio.py` (mêmes temps que les compositions).
+
 ## Still open
 
 - Chiffres réglementaires et page du règlement à confirmer.
@@ -33,7 +38,7 @@ source à la page près. Pas de voix off : le texte à l'écran porte tout. Brui
 - scene: Un dossier se remplit de PDF, le compteur monte jusqu'à 2 000
 - duration: 5s
 - transition_in: cut
-- status: built
+- status: animated
 - src: compositions/frames/01-dossier.html
 - sfx: swipe/pop légers à chaque vague de fichiers, tick du compteur
 - voiceover: onscreen — « 2 000 documents. Une seule question. »
@@ -49,8 +54,8 @@ question.* » en italique. Pas de citron ici.
 - scene: La fenêtre Axiome monte ; on tape la question métier ; la recherche parcourt les sources
 - duration: 10s
 - transition_in: le dossier rétrécit et devient l'icône « 2 000 documents » de la fenêtre
-- status: built
-- src: compositions/frames/02-question.html
+- status: animated
+- src: compositions/frames/02-fenetre.html
 - sfx: frappe clavier (5,6–11 s), clic sur Entrée
 
 La fenêtre Axiome (1440 × 820) monte au centre. Barre de question vide, curseur. La
@@ -63,8 +68,8 @@ rangée de noms de fichiers qui défilent en mono, trois d'entre eux restent (re
 - scene: La réponse s'écrit mot à mot ; trois citations numérotées se posent en citron
 - duration: 15s
 - transition_in: continuité (même fenêtre)
-- status: built
-- src: compositions/frames/03-reponse.html
+- status: animated
+- src: compositions/frames/02-fenetre.html
 - sfx: tick doux à chaque citation
 
 La réponse s'écrit en Geist 34 px :
@@ -79,8 +84,8 @@ cartes sources (nom de fichier mono + page) avec le même numéro. Tenue de 3 s 
 - scene: Clic sur [1] : le PDF s'ouvre à la page 187, le passage se surligne en citron
 - duration: 10s
 - transition_in: continuité, zoom caméra vers la pastille [1]
-- status: built
-- src: compositions/frames/04-source.html
+- status: animated
+- src: compositions/frames/02-fenetre.html
 - sfx: clic, feuilletage de page, trait de surligneur
 
 Un curseur vient sur la pastille [1], clic. La réponse glisse à gauche (colonne étroite),
@@ -94,8 +99,8 @@ discret en serif : « La source, à la bonne page. » Plan tenu 1,5 s.
 - scene: Deuxième question ; la réponse vient d'un tableau scanné lu par l'OCR
 - duration: 10s
 - transition_in: la fenêtre se vide, la barre de question revient
-- status: built
-- src: compositions/frames/05-ocr.html
+- status: animated
+- src: compositions/frames/02-fenetre.html
 - sfx: frappe courte, balayage du scan, tick par cellule
 
 Question tapée vite : « Combien de métabisulfite pour 50 mg/L de SO₂ dans 1 000 L ? ».
@@ -110,8 +115,8 @@ Sous-titre : « Même dans un tableau scanné. »
 - scene: Écran vert forêt, sous-titre, logo Axiome Labs
 - duration: 10s
 - transition_in: la pastille [4] grandit et remplit l'écran, du citron au vert forêt
-- status: built
-- src: compositions/frames/06-final.html
+- status: animated
+- src: compositions/frames/03-final.html
 - sfx: petit carillon à l'apparition du logo
 
 Fond `forest` plein. Sous-titre en Instrument Serif blanc cassé, deux lignes :

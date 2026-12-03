@@ -1,0 +1,351 @@
+<template>
+  <div id="root" data-composition-id="02-fenetre" data-start="0" data-duration="46" data-width="1920" data-height="1080">
+    <style>
+      @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-style: italic; }
+      @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Regular.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Medium.woff2") format("woff2"); font-weight: 500; }
+      @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-SemiBold.woff2") format("woff2"); font-weight: 600; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono.woff2") format("woff2"); font-weight: 400 500; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Geist", sans-serif; color: #14201A; }
+      #root .clip { position: absolute; inset: 0; }
+      #root sub { font-size: .62em; vertical-align: -.22em; line-height: 0; }
+      #root .w { position: absolute; left: 240px; top: 96px; width: 1440px; height: 800px; background: #fff; border: 1.5px solid #DEDBD0; border-radius: 22px; box-shadow: 0 40px 80px -40px rgba(20,32,26,.35), 0 2px 0 rgba(20,32,26,.03); overflow: hidden; }
+      #root .tb { position: absolute; left: 0; right: 0; top: 0; height: 56px; border-bottom: 1.5px solid #DEDBD0; display: flex; align-items: center; padding: 0 26px; gap: 12px; font-size: 20px; }
+      #root .tb .dot { width: 13px; height: 13px; border-radius: 50%; background: #E4E1D7; }
+      #root .tb .brand { margin-left: 14px; font-weight: 600; color: #1E3B2C; font-size: 22px; letter-spacing: -0.01em; }
+      #root .tb .brand i { font-style: normal; display: inline-block; width: 8px; height: 8px; background: #E9F35B; border-radius: 2px; margin-left: 2px; }
+      #root .tb .badge { margin-left: auto; font-family: "JetBrains Mono", monospace; font-size: 19px; color: #5E6862; display: flex; align-items: center; gap: 10px; }
+      #root .tb .badge s { display: inline-block; width: 22px; height: 16px; background: #2C5640; border-radius: 2px 5px 4px 4px; text-decoration: none; }
+      #root .ask { position: absolute; left: 48px; right: 48px; top: 96px; height: 116px; border: 2px solid #DEDBD0; border-radius: 18px; display: flex; align-items: center; padding: 0 120px 0 32px; font-size: 37px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; }
+      #root .caret { display: inline-block; width: 3px; height: 42px; background: #1E3B2C; margin-left: 3px; vertical-align: -8px; }
+      #root .send { position: absolute; right: 24px; top: 24px; width: 64px; height: 64px; border-radius: 14px; background: #1E3B2C; }
+      #root .send::after { content: ""; position: absolute; left: 22px; top: 24px; width: 20px; height: 20px; border-left: 4px solid #F5F3EC; border-top: 4px solid #F5F3EC; transform: rotate(45deg); }
+      #root .qsmall { position: absolute; left: 48px; top: 82px; font-size: 26px; color: #5E6862; white-space: nowrap; opacity: 0; }
+      #root .status { position: absolute; left: 48px; top: 252px; font-family: "JetBrains Mono", monospace; font-size: 24px; color: #5E6862; opacity: 0; }
+      #root .ticker { position: absolute; left: 0; right: 0; top: 306px; height: 200px; overflow: hidden; opacity: 0; }
+      #root .trow { position: absolute; left: 48px; white-space: nowrap; font-family: "JetBrains Mono", monospace; font-size: 23px; color: #A9AFAB; }
+      #root .trow span { margin-right: 46px; }
+      #root .trow .keep.on { color: #14201A; }
+      #root .trow .keep .ck { display: inline-block; width: 26px; height: 26px; border-radius: 6px; background: #1E3B2C; margin-left: 10px; vertical-align: -4px; position: relative; opacity: 0; }
+      #root .trow .keep .ck::after { content: ""; position: absolute; left: 9px; top: 4px; width: 6px; height: 12px; border-right: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(45deg); }
+      #root .ans { position: absolute; left: 48px; top: 140px; width: 1300px; font-size: 40px; line-height: 1.6; letter-spacing: -0.005em; }
+      #root .ans .t { opacity: 0; }
+      #root .pill { display: inline-block; min-width: 38px; height: 38px; line-height: 38px; text-align: center; border-radius: 9px; background: #E9F35B; color: #3A4010; font-weight: 600; font-size: 24px; vertical-align: 4px; margin-left: 4px; position: relative; }
+      #root .sources { position: absolute; left: 48px; right: 48px; top: 600px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      #root .src { height: 76px; border: 1.5px solid #DEDBD0; border-radius: 14px; display: flex; align-items: center; gap: 14px; padding: 0 16px; font-family: "JetBrains Mono", monospace; font-size: 19px; white-space: nowrap; opacity: 0; }
+      #root .src .pill { margin-left: 0; vertical-align: 0; flex: none; }
+      #root .src em { font-style: normal; color: #5E6862; margin-left: auto; }
+      #root .cursor { position: absolute; left: 14px; top: 20px; width: 40px; height: 48px; opacity: 0; z-index: 5; }
+      #root .ring { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 12px; border: 3px solid #1E3B2C; opacity: 0; }
+      #root .ansN { position: absolute; left: 48px; top: 140px; width: 500px; font-size: 28px; line-height: 1.6; color: #5E6862; opacity: 0; }
+      #root .ansN b { color: #14201A; font-weight: 600; }
+      #root .ansN .pill { font-size: 19px; min-width: 30px; height: 30px; line-height: 30px; border-radius: 7px; vertical-align: 2px; }
+      #root .ansN .sel { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #1E3B2C; }
+      #root .panel { position: absolute; left: 600px; top: 56px; right: 0; bottom: 0; background: #EDEBE4; border-left: 1.5px solid #DEDBD0; overflow: hidden; }
+      #root .phead { position: absolute; left: 0; right: 0; top: 0; height: 60px; display: flex; align-items: center; padding: 0 28px; font-family: "JetBrains Mono", monospace; font-size: 20px; color: #5E6862; background: #E6E3DA; border-bottom: 1.5px solid #DEDBD0; z-index: 2; white-space: nowrap; }
+      #root .phead b { color: #14201A; font-weight: 500; }
+      #root .pview { position: absolute; left: 0; right: 0; top: 60px; bottom: 0; overflow: hidden; }
+      #root .strip { position: absolute; left: 70px; top: 0; width: 700px; }
+      #root .page { position: relative; width: 700px; height: 980px; margin-top: 30px; background: #fff; box-shadow: 0 10px 30px -14px rgba(0,0,0,.35); padding: 46px 56px; font-family: Georgia, "Times New Roman", serif; color: #333; }
+      #root .page .ln { height: 9px; background: #E7E5DE; border-radius: 3px; margin: 15px 0; }
+      #root .page .hdr { display: flex; justify-content: space-between; font-size: 16px; color: #6a6a6a; border-bottom: 1px solid #ccc; padding-bottom: 10px; margin-bottom: 22px; }
+      #root .page .txt { font-size: 20px; line-height: 1.6; color: #444; margin: 0 0 14px; }
+      #root .page h4 { font-size: 23px; margin: 18px 0 10px; color: #222; }
+      #root .tab { margin: 14px 0 18px; border-top: 1.5px solid #999; border-bottom: 1.5px solid #999; font-size: 22px; }
+      #root .tab .r { position: relative; display: grid; grid-template-columns: 86px 1fr 96px; gap: 10px; padding: 9px 4px; border-bottom: 1px solid #ddd; }
+      #root .tab .r.h { font-weight: bold; color: #222; }
+      #root .tab .r span { position: relative; z-index: 1; }
+      #root .hl { position: absolute; left: -6px; right: -6px; top: 3px; bottom: 3px; background: #E9F35B; border-radius: 3px; z-index: 0; }
+      #root .sub { position: absolute; left: 0; right: 0; top: 924px; text-align: center; font-family: "Instrument Serif", serif; font-style: italic; font-size: 54px; color: #2C5640; opacity: 0; }
+      #root .ans2 { position: absolute; left: 48px; top: 172px; width: 500px; font-size: 28px; line-height: 1.55; opacity: 0; }
+      #root .ans2 .pill { font-size: 19px; min-width: 30px; height: 30px; line-height: 30px; border-radius: 7px; vertical-align: 2px; }
+      #root .fx { position: absolute; left: 48px; top: 366px; width: 520px; border-left: 4px solid #1E3B2C; padding-left: 22px; font-family: "JetBrains Mono", monospace; font-size: 30px; line-height: 1.75; white-space: nowrap; }
+      #root .fx div { opacity: 0; }
+      #root .fx .res { position: relative; display: inline-block; font-weight: 500; }
+      #root .fx .res span { position: relative; z-index: 1; }
+      #root .card4 { position: absolute; left: 48px; top: 600px; width: 500px; height: 72px; border: 1.5px solid #DEDBD0; border-radius: 14px; display: flex; align-items: center; gap: 14px; padding: 0 14px; font-family: "JetBrains Mono", monospace; font-size: 18px; white-space: nowrap; opacity: 0; }
+      #root .card4 .pill { margin: 0; vertical-align: 0; }
+      #root .card4 em { font-style: normal; color: #5E6862; margin-left: auto; }
+      #root .scan { position: absolute; left: 70px; top: 34px; width: 700px; height: 820px; background: #EEEADC; transform: rotate(-1.3deg); box-shadow: 0 10px 30px -14px rgba(0,0,0,.35); padding: 44px 46px; font-family: "JetBrains Mono", monospace; color: #4A473F; overflow: hidden; }
+      #root .scan .noise { position: absolute; inset: 0; opacity: .35; mix-blend-mode: multiply; pointer-events: none; }
+      #root .scan .t1 { font-size: 19px; font-weight: 500; letter-spacing: .03em; text-align: center; }
+      #root .scan .t2 { font-size: 18px; text-align: center; margin: 6px 0 26px; color: #6b675c; }
+      #root .scan .p { font-size: 14.5px; line-height: 1.65; margin-bottom: 18px; filter: blur(.3px); }
+      #root .stab { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid #6e6a5e; font-size: 21px; filter: blur(.25px); }
+      #root .stab span { border: 1px solid #8f8a7c; padding: 9px 10px; position: relative; }
+      #root .stab .hd { font-weight: 500; background: rgba(0,0,0,.04); }
+      #root .ocr { position: absolute; inset: -3px; border: 3px solid #E9F35B; border-radius: 3px; opacity: 0; box-shadow: 0 0 0 1px rgba(58,64,16,.25); }
+      #root .sform { position: relative; display: inline-block; margin-top: 22px; font-size: 19px; padding: 6px 8px; filter: blur(.25px); }
+      #root .beam { position: absolute; left: -20px; right: -20px; top: 0; height: 4px; background: #2C5640; box-shadow: 0 0 22px 8px rgba(44,86,64,.28); opacity: 0; }
+      #root .chip { position: absolute; font-family: "JetBrains Mono", monospace; font-size: 24px; font-weight: 500; background: #E9F35B; color: #3A4010; padding: 4px 12px; border-radius: 8px; opacity: 0; white-space: nowrap; z-index: 6; }
+    </style>
+
+    <div id="f-stage" class="clip" data-start="0" data-duration="46" data-track-index="0">
+      <div id="win" class="w">
+        <div class="tb">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="brand">Axiome<i></i></span>
+          <span id="badge" class="badge"><s></s>2&nbsp;000 documents</span>
+        </div>
+
+        <!-- ask bar -->
+        <div id="ask" class="ask"><span id="askText"></span><span id="caret" class="caret"></span><span id="send" class="send"></span></div>
+        <div id="q1s" class="qsmall">Quelle est la teneur maximale en SO<sub>2</sub> autorisée pour un cidre bouché&nbsp;?</div>
+        <div id="q2s" class="qsmall" style="white-space:normal;width:520px;font-size:24px;line-height:1.35">Combien de métabisulfite pour 50&nbsp;mg/L de SO<sub>2</sub> dans 1&nbsp;000&nbsp;L&nbsp;?</div>
+
+        <!-- search -->
+        <div id="status" class="status">Recherche dans 2&nbsp;000 documents…</div>
+        <div id="ticker" class="ticker" data-layout-ignore>
+          <div class="trow" id="tr1" style="top:0"><span>CCTP_cuverie_lot3.pdf</span><span>Article_prise_de_mousse.pdf</span><span class="keep" id="k1">Règlement_CE_1333-2008.pdf<i class="ck"></i></span><span>Norme_bouchage.pdf</span><span>Fiche_levures.pdf</span><span>CCTP_embouteillage.pdf</span><span>Rapport_essais_2021.pdf</span><span>Note_pasteurisation.pdf</span></div>
+          <div class="trow" id="tr2" style="top:66px"><span>Article_acidité_volatile.pdf</span><span>Fiche_filtration.pdf</span><span>Cahier_des_charges_AOP.pdf</span><span class="keep" id="k2">Guide_cidre_bouché.pdf<i class="ck"></i></span><span>CCTP_chai_2024.pdf</span><span>Norme_étiquetage.pdf</span><span>Article_pommes_à_cidre.pdf</span><span>Fiche_nettoyage_cuves.pdf</span></div>
+          <div class="trow" id="tr3" style="top:132px"><span>Rapport_dégustation.pdf</span><span>Fiche_sulfitage_1998.pdf</span><span>Guide_hygiène.pdf</span><span>Article_fermentation.pdf</span><span class="keep" id="k3">Règlement_UE_1169-2011.pdf<i class="ck"></i></span><span>CCTP_froid.pdf</span><span>Norme_bouteilles.pdf</span><span>Note_qualité_2023.pdf</span></div>
+        </div>
+
+        <!-- answer 1 (wide) -->
+        <div id="ans" class="ans"></div>
+        <div class="sources" id="sources">
+          <div class="src" id="s1"><span class="pill">1</span>Règlement_CE_1333-2008.pdf<em>p.&nbsp;187</em></div>
+          <div class="src" id="s2"><span class="pill">2</span>Guide_cidre_bouché.pdf<em>p.&nbsp;12</em></div>
+          <div class="src" id="s3"><span class="pill">3</span>Règlement_UE_1169-2011.pdf<em>p.&nbsp;43</em></div>
+        </div>
+
+        <!-- answer 1 (narrow, scene 4) -->
+        <div id="ansN" class="ansN">Pour les cidres et poirés, la teneur maximale en SO<sub>2</sub> total est de <b>200&nbsp;mg/L</b>&nbsp;<span class="pill sel">1</span>. Ce plafond s'applique au cidre bouché, mesuré sur le produit fini&nbsp;<span class="pill">2</span>. Au-delà de 10&nbsp;mg/L, la mention «&nbsp;contient des sulfites&nbsp;» est obligatoire&nbsp;<span class="pill">3</span>.</div>
+
+        <!-- PDF panel (scene 4) -->
+        <div id="panel" class="panel">
+          <div class="phead">Règlement_CE_1333-2008.pdf&nbsp;·&nbsp;p.&nbsp;<b id="pn">1</b>&nbsp;/ 312</div>
+          <div class="pview">
+            <div id="strip" class="strip">
+              <div id="pgs" data-layout-ignore></div>
+              <div class="page" id="target">
+                <div class="hdr" data-layout-ignore><span>Journal officiel de l'Union européenne</span><span>FR</span><span>187</span></div>
+                <p class="txt" data-layout-ignore>Partie E — Additifs alimentaires autorisés et conditions d'utilisation dans les catégories de denrées alimentaires.</p>
+                <div class="ln" style="width:94%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:72%"></div>
+                <h4 data-layout-ignore>14.2 Boissons alcoolisées, y compris leurs équivalents sans alcool</h4>
+                <div class="tab">
+                  <div class="r h"><span>Cat.</span><span>Additif</span><span>mg/l</span></div>
+                  <div class="r"><span>14.2.1</span><span>Bière et boissons maltées — E 220-228</span><span>20</span></div>
+                  <div class="r"><span>14.2.2</span><span>Vin et autres produits (règl. 1234/2007)</span><span>—</span></div>
+                  <div class="r" id="row"><i id="hl" class="hl"></i><span>14.2.3</span><span>Cidre et poiré — E 220-228 Anhydride sulfureux, sulfites</span><span><b>200</b></span></div>
+                  <div class="r"><span>14.2.4</span><span>Vin de fruits et made wine — E 220-228</span><span>200</span></div>
+                  <div class="r"><span>14.2.5</span><span>Hydromel — E 220-228</span><span>200</span></div>
+                </div>
+                <div class="ln" style="width:96%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:83%"></div><div class="ln" style="width:60%"></div>
+                <div class="ln" style="width:92%;margin-top:30px"></div><div class="ln" style="width:86%"></div><div class="ln" style="width:70%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- scene 5 answer -->
+        <div id="ans2" class="ans2">D'après le tableau de sulfitage&nbsp;<span class="pill">4</span>, le métabisulfite apporte environ 50&nbsp;% de son poids en SO<sub>2</sub>&nbsp;:</div>
+        <div class="fx" id="fx">
+          <div id="fx1">m = C × V ÷ 0,5</div>
+          <div id="fx2">&nbsp;&nbsp;= 50 × 1&nbsp;000 ÷ 0,5</div>
+          <div id="fx3">&nbsp;&nbsp;= 100&nbsp;000 mg</div>
+          <div id="fx4">&nbsp;&nbsp;= <span class="res"><i id="hl2" class="hl"></i><span>100 g</span></span></div>
+        </div>
+        <div id="card4" class="card4"><span class="pill">4</span>Fiche_sulfitage_1998.pdf<em>scan · p.&nbsp;4</em></div>
+
+        <!-- scan panel (scene 5) -->
+        <div id="panel2" class="panel">
+          <div class="phead">Fiche_sulfitage_1998.pdf&nbsp;·&nbsp;scan&nbsp;·&nbsp;p.&nbsp;<b>4</b></div>
+          <div class="pview">
+            <div class="scan" id="scan">
+              <svg class="noise" width="700" height="820"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter><rect width="700" height="820" filter="url(#grain)"/></svg>
+              <div class="t1" data-layout-ignore>FICHE TECHNIQUE N° 12 — SULFITAGE DES CIDRES</div>
+              <div class="t2" data-layout-ignore>Tableau 2 — Doses de métabisulfite de potassium</div>
+              <div class="p" data-layout-ignore>Le métabisulfite de potassium libère environ la moitié de son poids en anhydride sulfureux. Dissoudre la dose dans un peu de cidre avant incorporation.</div>
+              <div class="stab">
+                <span class="hd">SO2 visé</span><span class="hd">par hL</span><span class="hd">pour 10 hL</span>
+                <span>30 mg/L</span><span>6 g</span><span>60 g</span>
+                <span id="c1">50 mg/L<i class="ocr"></i></span><span id="c2">10 g<i class="ocr"></i></span><span id="c3">100 g<i class="ocr"></i></span>
+                <span>80 mg/L</span><span>16 g</span><span>160 g</span>
+                <span>100 mg/L</span><span>20 g</span><span>200 g</span>
+              </div>
+              <div class="sform" id="c4">Dose (g) = C (mg/L) x V (L) / 0,5 / 1000<i class="ocr"></i></div>
+              <div class="p" data-layout-ignore style="margin-top:26px">Contrôler le SO2 total après 48 h. Ne pas dépasser la teneur maximale réglementaire.</div>
+              <div class="p" data-layout-ignore>Réf. interne : FT-12 / révision 1998.</div>
+              <div class="beam" id="beam"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chip" id="ch1">50 mg/L</div>
+        <div class="chip" id="ch2">÷ 0,5</div>
+        <div class="chip" id="ch3">100 g</div>
+      </div>
+
+      <div id="sub4" class="sub">La source, à la bonne page.</div>
+      <div id="sub5" class="sub">Même dans un tableau scanné.</div>
+    </div>
+
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var ID = "02-fenetre";
+        var TOTAL = 46;
+        var OFF = 4.5; // this composition starts at 4.5 s in the film; times below are local
+        var tl = gsap.timeline({ paused: true });
+
+        // ---------- typing (same schedule as build_audio.py) ----------
+        function times(s, start, dt) {
+          var t = start, out = [];
+          for (var k = 0; k < s.length; k++) {
+            out.push(t);
+            t += dt + (((k * 37) % 7) - 3) * 0.008 + (s[k] === " " ? 0.035 : 0);
+          }
+          return out;
+        }
+        var Q1 = "Quelle est la teneur maximale en SO₂ autorisée pour un cidre bouché ?";
+        var Q2 = "Combien de métabisulfite pour 50 mg/L de SO₂ dans 1 000 L ?";
+        var T1 = times(Q1, 5.6 - OFF, 0.062);
+        var T2 = times(Q2, 40.6 - OFF, 0.036);
+        var ENTER1 = 10.8 - OFF, ENTER2 = 43.3 - OFF;
+        function html(s) { return s.replace(/₂/g, "<sub>2</sub>"); }
+        function typedAt(t) {
+          if (t < 35.6) { var n = 0; while (n < T1.length && t >= T1[n]) n++; return Q1.slice(0, n); }
+          var m = 0; while (m < T2.length && t >= T2[m]) m++; return Q2.slice(0, m);
+        }
+        var askText = document.getElementById("askText"), caret = document.getElementById("caret");
+        var last = "\u0000";
+        function render(t) {
+          var s = typedAt(t);
+          if (s === null) s = "";
+          if (s !== last) { askText.innerHTML = html(s); last = s; }
+          var typing = (t >= T1[0] && t < T1[T1.length - 1] + 0.1) || (t >= T2[0] && t < T2[T2.length - 1] + 0.1);
+          caret.style.opacity = typing ? 1 : ((t % 0.9) < 0.5 ? 1 : 0);
+        }
+        var drv = { t: 0 };
+        render(0);
+        tl.fromTo(drv, { t: 0 }, { t: TOTAL, duration: TOTAL, ease: "none", onUpdate: function () { render(drv.t); } }, 0);
+
+        // ---------- scene 2: window rises, question, search ----------
+        gsap.set(["#hl", "#hl2"], { scaleX: 0, rotation: -0.6, transformOrigin: "0% 50%" });
+        gsap.set(["#ans", "#sources", "#ansN", "#panel", "#panel2", "#ans2", "#fx", "#card4"], { opacity: 0 });
+        tl.fromTo("#win", { opacity: 0, y: 70, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out" }, 0.3);
+        tl.fromTo("#badge", { scale: 1 }, { scale: 1.12, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "100% 50%" }, 0.7);
+        tl.to("#send", { scale: 0.86, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1 }, ENTER1);
+        tl.fromTo("#status", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, ENTER1 + 0.2);
+        tl.fromTo("#ticker", { opacity: 0 }, { opacity: 1, duration: 0.4 }, ENTER1 + 0.3);
+        tl.fromTo("#tr1", { x: 300 }, { x: -760, duration: 3.6, ease: "power2.out" }, ENTER1 + 0.3);
+        tl.fromTo("#tr2", { x: 520 }, { x: -1010, duration: 3.6, ease: "power2.out" }, ENTER1 + 0.3);
+        tl.fromTo("#tr3", { x: 200 }, { x: -1170, duration: 3.6, ease: "power2.out" }, ENTER1 + 0.3);
+        ["#k1", "#k2", "#k3"].forEach(function (k, i) {
+          var at = ENTER1 + 2.6 + i * 0.22;
+          tl.fromTo(k, { color: "#A9AFAB" }, { color: "#14201A", duration: 0.2 }, at);
+          tl.fromTo(k + " .ck", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, at);
+        });
+        tl.to("#tr1 span:not(.keep), #tr2 span:not(.keep), #tr3 span:not(.keep)", { opacity: 0.28, duration: 0.4 }, ENTER1 + 3.2);
+
+        // ---------- scene 3: answer writes (L 10.5 – 25.5) ----------
+        var S3 = 15 - OFF;
+        tl.to(["#ask", "#status", "#ticker"], { opacity: 0, y: -16, duration: 0.45, ease: "power2.in" }, S3);
+        tl.fromTo("#q1s", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, S3 + 0.35);
+
+        var TOK = "Pour les cidres et poirés, la teneur maximale en SO<sub>2</sub> total est de |B:200 mg/L|P:1|Ce plafond s'applique au cidre bouché, mesuré sur le produit fini|P:2|Au-delà de 10 mg/L, la mention « contient des sulfites » est obligatoire|P:3";
+        var ans = document.getElementById("ans");
+        var parts = TOK.split("|"), t = S3 + 0.7, pills = [];
+        parts.forEach(function (p) {
+          if (p.indexOf("P:") === 0) {
+            var n = p.slice(2);
+            var el = document.createElement("span"); el.className = "t";
+            el.innerHTML = ' <span class="pill" id="pill' + n + '">' + n + (n === "1" ? '<i class="ring" id="ring"></i><svg class="cursor" id="cursor" viewBox="0 0 40 48"><path d="M4 3 L4 38 L13 30 L19 44 L25 41 L19 28 L31 28 Z" fill="#14201A" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>' : "") + "</span>. ";
+            ans.appendChild(el);
+            tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.15 }, t);
+            tl.fromTo(el.querySelector(".pill"), { scale: 0.3 }, { scale: 1, duration: 0.4, ease: "back.out(2.2)" }, t);
+            tl.fromTo("#s" + n, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t + 0.25);
+            pills.push(t);
+            t += 0.55;
+          } else if (p.indexOf("B:") === 0) {
+            var b = document.createElement("span"); b.className = "t"; b.innerHTML = "<b>" + p.slice(2) + "</b>";
+            ans.appendChild(b);
+            tl.fromTo(b, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.25 }, t);
+            t += 0.3;
+          } else {
+            p.trim().split(" ").forEach(function (w) {
+              var s = document.createElement("span"); s.className = "t"; s.innerHTML = w + " ";
+              ans.appendChild(s);
+              tl.fromTo(s, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, t);
+              t += 0.2;
+            });
+          }
+        });
+        tl.set(["#ans", "#sources"], { opacity: 1 }, S3 + 0.6);
+        // pills invite a click, once, near the end of the hold
+        [1, 2, 3].forEach(function (n, i) {
+          tl.to("#pill" + n, { scale: 1.15, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 26.4 - OFF + i * 0.14);
+        });
+
+        // ---------- scene 4: click [1], PDF opens at p.187 (L 25.5 – 35.5) ----------
+        var S4 = 30 - OFF;
+        var CLICK = S4 + 0.5;
+        tl.fromTo("#cursor", { opacity: 0, x: 560, y: 330 }, { opacity: 1, x: 0, y: 0, duration: 1.7, ease: "power3.inOut" }, S4 - 1.4);
+        tl.to("#pill1", { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.in" }, CLICK);
+        tl.fromTo("#ring", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.2, duration: 0.5, ease: "power2.out" }, CLICK);
+        tl.to("#cursor", { opacity: 0, duration: 0.3 }, CLICK + 0.35);
+        tl.to(["#ans", "#sources"], { opacity: 0, x: -60, duration: 0.45, ease: "power2.in" }, CLICK + 0.15);
+        tl.fromTo("#ansN", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, CLICK + 0.45);
+        tl.to("#q1s", { opacity: 0, duration: 0.3 }, CLICK + 0.15);
+        tl.fromTo("#panel", { opacity: 1, x: 860 }, { opacity: 1, x: 0, duration: 0.7, ease: "expo.out" }, CLICK + 0.25);
+
+        // filler pages for the fast scroll
+        var pgs = document.getElementById("pgs"), NP = 6;
+        for (var i = 0; i < NP; i++) {
+          var pg = document.createElement("div"); pg.className = "page";
+          var inner = '<div class="hdr"><span>Journal officiel de l\'Union européenne</span><span>FR</span><span>' + (181 + i) + "</span></div>";
+          for (var l = 0; l < 26; l++) inner += '<div class="ln" style="width:' + (60 + ((i * 7 + l * 13) % 38)) + '%"></div>';
+          pg.innerHTML = inner; pgs.appendChild(pg);
+        }
+        var PAGE = 1010; // 980 + 30 margin
+        var pnEl = document.getElementById("pn");
+        var sc = { p: 0 };
+        tl.fromTo("#strip", { y: 0 }, { y: -(NP * PAGE) + 0, duration: 1.5, ease: "expo.inOut" }, CLICK + 0.55);
+        tl.fromTo("#strip", { filter: "blur(0px)" }, { filter: "blur(5px)", duration: 0.5, ease: "power2.in", yoyo: true, repeat: 1 }, CLICK + 0.8);
+        tl.fromTo(sc, { p: 0 }, { p: 1, duration: 1.5, ease: "expo.inOut", onUpdate: function () { var v = String(Math.round(1 + 186 * sc.p)); if (pnEl.textContent !== v) pnEl.textContent = v; } }, CLICK + 0.55);
+        var HL = CLICK + 2.35;
+        tl.to("#hl", { scaleX: 1, rotation: -0.6, duration: 0.65, ease: "power2.inOut" }, HL);
+        // the strong moment: slow push on the highlighted line, then hold
+        tl.fromTo("#target", { scale: 1 }, { scale: 1.32, duration: 3.6, ease: "power2.inOut", transformOrigin: "50% 40%" }, HL + 0.3);
+        tl.fromTo("#sub4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, HL + 0.6);
+
+        // ---------- scene 5: second question, OCR (L 35.5 – 45.5) ----------
+        var S5 = 40 - OFF;
+        tl.to(["#panel", "#ansN", "#sub4"], { opacity: 0, duration: 0.4, ease: "power2.in" }, S5);
+        tl.fromTo("#ask", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, S5 + 0.35);
+        tl.to("#send", { scale: 0.86, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1 }, ENTER2);
+        tl.to("#ask", { opacity: 0, y: -16, duration: 0.4, ease: "power2.in" }, ENTER2 + 0.2);
+        tl.fromTo("#q2s", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, ENTER2 + 0.45);
+        tl.fromTo("#panel2", { opacity: 1, x: 860 }, { opacity: 1, x: 0, duration: 0.7, ease: "expo.out" }, ENTER2 + 0.3);
+        var SW = ENTER2 + 1.0, SWD = 1.6;
+        tl.fromTo("#beam", { opacity: 1, y: 0 }, { opacity: 1, y: 800, duration: SWD, ease: "none" }, SW);
+        tl.to("#beam", { opacity: 0, duration: 0.2 }, SW + SWD);
+        // cells light as the beam passes (row at ~y 300, formula at ~y 470 of 820)
+        ["#c1", "#c2", "#c3"].forEach(function (c, i) {
+          tl.fromTo(c + " .ocr", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, SW + SWD * 0.37 + i * 0.06);
+        });
+        tl.fromTo("#c4 .ocr", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, SW + SWD * 0.57);
+        // read values fly to the answer
+        var FLY = SW + SWD + 0.15;
+        tl.fromTo("#ans2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, FLY - 0.3);
+        tl.set("#fx", { opacity: 1 }, FLY);
+        var CH = [["#ch1", 680, 344, 140, 428], ["#ch2", 990, 516, 330, 428], ["#ch3", 1300, 344, 150, 534]];
+        CH.forEach(function (c, i) {
+          tl.fromTo(c[0], { opacity: 0, x: c[1], y: c[2], scale: 0.9 }, { opacity: 1, x: c[3], y: c[4], scale: 1, duration: 0.75, ease: "power3.inOut" }, FLY + i * 0.12);
+          tl.to(c[0], { opacity: 0, duration: 0.3 }, FLY + 1.25 + i * 0.12);
+        });
+        ["#fx1", "#fx2", "#fx3", "#fx4"].forEach(function (f, i) {
+          tl.fromTo(f, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, FLY + 1.05 + i * 0.3);
+        });
+        tl.fromTo("#card4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, FLY + 2.3);
+        tl.to("#hl2", { scaleX: 1, rotation: -0.6, duration: 0.5, ease: "power2.inOut" }, FLY + 2.2);
+        tl.fromTo("#sub5", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, FLY + 1.8);
+
+        tl.to({}, { duration: TOTAL }, 0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines[ID] = tl;
+      })();
+    </script>
+  </div>
+</template>
