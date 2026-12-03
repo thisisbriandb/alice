@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Axiome Labs — storyboard v1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/InstrumentSerif-Regular.woff2) format("woff2");font-style:normal}
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/InstrumentSerif-Italic.woff2) format("woff2");font-style:italic}
+@font-face{font-family:"Geist";src:url(assets/fonts/Geist-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Geist";src:url(assets/fonts/Geist-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Geist";src:url(assets/fonts/Geist-SemiBold.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/JetBrainsMono.woff2) format("woff2");font-weight:400 500}
+:root{--paper:#F5F3EC;--surface:#fff;--ink:#14201A;--soft:#5E6862;--rule:#DEDBD0;--forest:#1E3B2C;--forest2:#2C5640;--lemon:#E9F35B;--lemonink:#3A4010}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E9E6DC;color:var(--ink);font-family:Geist,system-ui,sans-serif;padding:48px 40px 80px}
+header{max-width:1700px;margin:0 auto 32px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:54px;line-height:1}
+h1 em{color:var(--forest2)}
+.dek{color:var(--soft);font-size:17px;margin-top:10px;max-width:780px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--forest);color:#fff;padding:8px 14px;border-radius:999px}
+.grid{max-width:1700px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:34px 26px}
+@media (max-width:1100px){.grid{grid-template-columns:1fr}}
+figure{display:flex;flex-direction:column;gap:10px}
+.cell{aspect-ratio:16/9;container-type:inline-size;position:relative;overflow:hidden;background:var(--paper);border-radius:10px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 12px 30px -18px rgba(20,32,26,.35)}
+.lab{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--soft)}
+.lab b{color:var(--ink);font-weight:500}
+.note{font-size:14px;line-height:1.45;color:#38423C}
+.chip{align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--rule);background:#fff;padding:3px 9px;border-radius:99px;color:var(--soft)}
+/* in-frame primitives (1cqw = 19.2px on the 1920 canvas) */
+.abs{position:absolute}
+.serif{font-family:"Instrument Serif",serif;font-weight:400}
+.mono{font-family:"JetBrains Mono",monospace}
+.win{position:absolute;left:12.5cqw;top:6.8cqw;width:75cqw;height:42.7cqw;background:var(--surface);border:.08cqw solid var(--rule);border-radius:1.15cqw;box-shadow:0 2cqw 4cqw -2cqw rgba(20,32,26,.28);overflow:hidden}
+.wbar{height:3.2cqw;border-bottom:.08cqw solid var(--rule);display:flex;align-items:center;gap:.8cqw;padding:0 1.6cqw;font-size:.95cqw;color:var(--soft)}
+.dot{width:.75cqw;height:.75cqw;border-radius:50%;background:var(--rule)}
+.brand{font-weight:600;color:var(--forest);margin-left:.6cqw}
+.brand i{font-style:normal;color:var(--lemonink);background:var(--lemon);border-radius:.2cqw;padding:0 .2cqw}
+.ask{margin:1.6cqw 2cqw 0;border:.1cqw solid var(--rule);border-radius:.9cqw;padding:1.1cqw 1.4cqw;font-size:2.1cqw;font-weight:500;line-height:1.25;display:flex;justify-content:space-between;align-items:center;gap:1cqw}
+.send{flex:none;width:2.8cqw;height:2.8cqw;border-radius:.7cqw;background:var(--forest)}
+.ans{font-size:1.65cqw;line-height:1.55}
+.cit{display:inline-block;background:var(--lemon);color:var(--lemonink);font-weight:600;font-size:.78em;line-height:1;padding:.28em .38em;border-radius:.3em;vertical-align:.12em}
+.hl{background:linear-gradient(transparent 12%,var(--lemon) 12%,var(--lemon) 92%,transparent 92%);padding:0 .2em;transform:rotate(-.6deg)}
+.src{display:flex;gap:.6cqw;align-items:center;border:.08cqw solid var(--rule);border-radius:.6cqw;padding:.55cqw .8cqw;font-size:.9cqw}
+.pdf{position:absolute;width:6.4cqw;height:8.2cqw;background:#fff;border:.08cqw solid var(--rule);border-radius:.4cqw;box-shadow:0 .5cqw 1cqw -.4cqw rgba(0,0,0,.25);padding:.6cqw;font-size:.6cqw}
+.pdf b{display:block;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:.55cqw;color:#fff;background:var(--soft);border-radius:.2cqw;padding:.1cqw .3cqw;width:max-content;margin-bottom:.5cqw}
+.pdf s{display:block;height:.35cqw;background:var(--rule);margin:.35cqw 0;text-decoration:none}
+.sub{position:absolute;left:0;right:0;text-align:center;font-family:"Instrument Serif",serif}
+.line{height:.55cqw;background:#E8E6DF;border-radius:.2cqw;margin:.75cqw 0}
+.cursor{position:absolute;width:0;height:0;border-left:.9cqw solid transparent;border-right:.9cqw solid transparent;border-bottom:2.2cqw solid var(--ink);transform:rotate(-28deg)}
+.seam{display:flex;flex-direction:column;justify-content:center;gap:1.6cqw;padding:3cqw;background:#fff}
+.seam .row{display:flex;align-items:center;gap:1cqw;font-size:1.8cqw}
+.seam .n{font-family:"JetBrains Mono",monospace;font-size:1.5cqw;width:5cqw;color:var(--soft)}
+.seam .arrow{flex:1;height:.15cqw;background:var(--rule)}
+.tok{background:#fff;padding:3cqw;display:grid;grid-template-columns:1fr 1fr;gap:2cqw;font-size:1.6cqw}
+.sw{display:flex;align-items:center;gap:1cqw;margin:.5cqw 0}
+.sw i{width:3cqw;height:3cqw;border-radius:.6cqw;border:.1cqw solid var(--rule)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Axiome Labs — <em>vos documents répondent</em> · v1</h1>
+    <p class="dek">Ce film montre aux équipes techniques et qualité que leurs 2 000 PDF peuvent répondre, avec la source à la page près. Un seul fil : le trait citron de la preuve.</p>
+  </div>
+  <span class="tag">1920×1080 · 60 s · 6 scènes · sans voix off · bruitages</span>
+</header>
+
+<div class="grid">
+
+<!-- 01 -->
+<figure>
+  <div class="cell" id="frame-01">
+    <!-- folder -->
+    <div class="abs" style="left:13cqw;top:14cqw;width:30cqw;height:22cqw">
+      <div class="abs" style="left:0;top:0;width:11cqw;height:3cqw;background:var(--forest2);border-radius:1cqw 1cqw 0 0"></div>
+      <div class="abs" style="left:0;top:2cqw;width:30cqw;height:20cqw;background:var(--forest2);border-radius:0 1cqw 1cqw 1cqw"></div>
+      <div class="pdf" style="left:3cqw;top:-4cqw;transform:rotate(-8deg)"><b>CCTP</b><s></s><s></s><s style="width:60%"></s></div>
+      <div class="pdf" style="left:9cqw;top:-6.5cqw;transform:rotate(4deg)"><b>NORME</b><s></s><s></s><s style="width:70%"></s></div>
+      <div class="pdf" style="left:15cqw;top:-3.5cqw;transform:rotate(-3deg)"><b>FICHE TECH.</b><s></s><s></s><s style="width:50%"></s></div>
+      <div class="pdf" style="left:21cqw;top:-7cqw;transform:rotate(9deg)"><b>ARTICLE</b><s></s><s></s><s style="width:65%"></s></div>
+      <div class="abs" style="left:-1cqw;top:7cqw;width:32cqw;height:16cqw;background:var(--forest);border-radius:1cqw;transform:skewX(-6deg)"></div>
+    </div>
+    <div class="abs mono" style="left:54cqw;top:16cqw;font-size:7.2cqw;font-weight:500;letter-spacing:-.03em">2&nbsp;000</div>
+    <div class="abs mono" style="left:54.4cqw;top:25.5cqw;font-size:1.3cqw;color:var(--soft)">documents · CCTP · normes · fiches · articles</div>
+    <div class="sub" style="top:40.5cqw;font-size:5cqw;line-height:1.05">2&nbsp;000 documents. <i style="color:var(--forest2)">Une seule question.</i></div>
+  </div>
+  <div class="lab"><span><b>01 · LE DOSSIER</b></span><span>01-dossier · 0–5 s</span></div>
+  <p class="note"><b>D'abord les fichiers.</b> Les cartes PDF tombent dans le dossier par vagues qui accélèrent ; le compteur grimpe de 12 à 2 000. Le sous-titre entre à 2,6 s, l'italique en second. Sortie : le dossier rétrécit vers la fenêtre.</p>
+  <span class="chip">→ réduction vers l'icône de la fenêtre</span>
+</figure>
+
+<!-- 02 -->
+<figure>
+  <div class="cell" id="frame-02">
+    <div class="win">
+      <div class="wbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="brand">Axiome<i>.</i></span><span style="margin-left:auto" class="mono">2&nbsp;000 documents</span></div>
+      <div class="ask"><span>Quelle est la teneur maximale en SO<sub>2</sub> autorisée pour un cidre bouché&nbsp;?<span style="display:inline-block;width:.15cqw;height:2.2cqw;background:var(--forest);vertical-align:-.3cqw;margin-left:.2cqw"></span></span><span class="send"></span></div>
+      <div class="abs mono" style="left:2cqw;top:13cqw;font-size:1.1cqw;color:var(--soft)">Recherche dans 2&nbsp;000 documents…</div>
+      <div class="abs mono" style="left:2cqw;top:15.6cqw;right:2cqw;font-size:1cqw;line-height:2.2;color:#A6ACA8">
+        CCTP_cuverie_lot3.pdf · Article_prise_de_mousse.pdf · <span style="color:var(--ink)">Règlement_CE_1333-2008.pdf ✓</span><br>
+        Norme_bouchage.pdf · <span style="color:var(--ink)">Guide_cidre_bouché.pdf ✓</span> · Fiche_levures.pdf · CCTP_embouteillage.pdf<br>
+        Article_acidité_volatile.pdf · <span style="color:var(--ink)">Règlement_UE_1169-2011.pdf ✓</span> · Cahier_des_charges_AOP.pdf
+      </div>
+    </div>
+  </div>
+  <div class="lab"><span><b>02 · LA QUESTION</b></span><span>02-question · 5–15 s</span></div>
+  <p class="note"><b>La fenêtre monte, puis on tape.</b> Frappe à vitesse humaine (≈ 5 s), Entrée. Les noms de fichiers défilent en mono ; trois restent, cochés. Même fenêtre jusqu'à la scène 5.</p>
+  <span class="chip">→ continuité, même fenêtre</span>
+</figure>
+
+<!-- 03 -->
+<figure>
+  <div class="cell" id="frame-03">
+    <div class="win">
+      <div class="wbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="brand">Axiome<i>.</i></span><span style="margin-left:auto" class="mono">2&nbsp;000 documents</span></div>
+      <div class="abs" style="left:2cqw;top:4.6cqw;font-size:1.25cqw;color:var(--soft)">Quelle est la teneur maximale en SO<sub>2</sub> autorisée pour un cidre bouché&nbsp;?</div>
+      <div class="abs ans" style="left:2cqw;top:8cqw;right:4cqw;font-size:2cqw">
+        Pour les cidres et poirés, la teneur maximale en SO<sub>2</sub> total est de <b>200&nbsp;mg/L</b> <span class="cit">1</span>. Ce plafond s'applique au cidre bouché, mesuré sur le produit fini <span class="cit">2</span>. Au-delà de 10&nbsp;mg/L, la mention «&nbsp;contient des sulfites&nbsp;» est obligatoire <span class="cit">3</span>.
+      </div>
+      <div class="abs" style="left:2cqw;right:2cqw;top:28cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw">
+        <div class="src"><span class="cit">1</span><span class="mono">Règlement_CE_1333-2008.pdf · p.&nbsp;187</span></div>
+        <div class="src"><span class="cit">2</span><span class="mono">Guide_cidre_bouché.pdf · p.&nbsp;12</span></div>
+        <div class="src"><span class="cit">3</span><span class="mono">Règlement_UE_1169-2011.pdf · p.&nbsp;43</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="lab"><span><b>03 · LA RÉPONSE</b></span><span>03-reponse · 15–30 s</span></div>
+  <p class="note"><b>La réponse s'écrit mot à mot.</b> Chaque pastille citron se pose à la fin de sa phrase, puis sa carte source apparaît dessous. « 200 mg/L » en gras. Tenue de 3 s sur la réponse complète.</p>
+  <span class="chip">→ zoom caméra vers la pastille 1</span>
+</figure>
+
+<!-- 04 -->
+<figure>
+  <div class="cell" id="frame-04">
+    <div class="win">
+      <div class="wbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="brand">Axiome<i>.</i></span><span style="margin-left:auto" class="mono">2&nbsp;000 documents</span></div>
+      <div class="abs ans" style="left:2cqw;top:5cqw;width:27cqw;font-size:1.5cqw;color:var(--soft)">
+        Pour les cidres et poirés, la teneur maximale en SO<sub>2</sub> total est de <b style="color:var(--ink)">200&nbsp;mg/L</b> <span class="cit" style="outline:.2cqw solid var(--forest);outline-offset:.15cqw">1</span>. Ce plafond s'applique au cidre bouché, mesuré sur le produit fini <span class="cit">2</span>. Au-delà de 10&nbsp;mg/L, la mention… <span class="cit">3</span>
+      </div>
+      <div class="cursor" style="left:25.5cqw;top:14cqw"></div>
+      <div class="abs" style="left:32cqw;top:3.2cqw;right:0;bottom:0;background:#EDEBE4;border-left:.08cqw solid var(--rule)">
+        <div class="mono" style="padding:1cqw 1.6cqw;font-size:.95cqw;color:var(--soft)">Règlement_CE_1333-2008.pdf · <b style="color:var(--ink);font-weight:500">p.&nbsp;187</b> / 312</div>
+        <div class="abs" style="left:4cqw;right:4cqw;top:3.6cqw;bottom:0;background:#fff;box-shadow:0 .4cqw 1.4cqw -.6cqw rgba(0,0,0,.3);padding:2cqw 2.4cqw;font-family:Georgia,serif;font-size:.95cqw;line-height:1.6;color:#333">
+          <div style="font-size:.8cqw;color:#888;text-align:center;margin-bottom:1cqw">L 354/187 — Journal officiel de l'Union européenne</div>
+          <div class="line" style="width:90%"></div><div class="line"></div><div class="line" style="width:75%"></div>
+          <div style="margin:1.2cqw 0;display:grid;grid-template-columns:5cqw 1fr 4cqw;gap:.6cqw;font-size:.9cqw;border-top:.08cqw solid #ccc;border-bottom:.08cqw solid #ccc;padding:.6cqw 0">
+            <span>14.2.2</span><span>Vins de fruits…</span><span>quantum satis</span>
+            <span class="hl" style="grid-column:1/-1;display:grid;grid-template-columns:5cqw 1fr 4cqw;gap:.6cqw;color:#111"><span>14.2.3</span><span>Cidre et poiré — E 220-228 Sulfites</span><span><b>200</b></span></span>
+            <span>14.2.4</span><span>Vin de fruits et hydromel…</span><span>200</span>
+          </div>
+          <div class="line"></div><div class="line" style="width:82%"></div><div class="line" style="width:60%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="sub" style="top:50.4cqw;font-size:2.6cqw"><i>La source, à la bonne page.</i></div>
+  </div>
+  <div class="lab"><span><b>04 · LA SOURCE</b> — moment fort</span><span>04-source · 30–40 s</span></div>
+  <p class="note"><b>Le curseur clique sur 1.</b> La réponse se resserre à gauche, le panneau PDF s'ouvre à droite ; les pages défilent puis se posent sur la 187. Le trait citron se dessine sur la ligne 14.2.3, de gauche à droite. Plan tenu 1,5 s.</p>
+  <span class="chip">→ le panneau se vide, nouvelle question</span>
+</figure>
+
+<!-- 05 -->
+<figure>
+  <div class="cell" id="frame-05">
+    <div class="win">
+      <div class="wbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="brand">Axiome<i>.</i></span><span style="margin-left:auto" class="mono">2&nbsp;000 documents</span></div>
+      <div class="abs" style="left:2cqw;top:4.6cqw;width:30cqw;font-size:1.25cqw;color:var(--soft)">Combien de métabisulfite pour 50&nbsp;mg/L de SO<sub>2</sub> dans 1&nbsp;000&nbsp;L&nbsp;?</div>
+      <div class="abs ans" style="left:2cqw;top:10cqw;width:29cqw;font-size:1.4cqw">
+        D'après le tableau de sulfitage <span class="cit">4</span>, le métabisulfite apporte environ 50&nbsp;% de SO<sub>2</sub>&nbsp;:
+        <div class="mono" style="margin-top:1.6cqw;font-size:1.5cqw;line-height:1.9;border-left:.25cqw solid var(--forest);padding-left:1.2cqw">m = C × V ÷ 0,5<br>= 50 mg/L × 1&nbsp;000 L ÷ 0,5<br>= <span class="hl"><b>100 g</b></span></div>
+      </div>
+      <div class="abs" style="left:34cqw;top:3.2cqw;right:0;bottom:0;background:#EDEBE4;border-left:.08cqw solid var(--rule)">
+        <div class="mono" style="padding:1cqw 1.6cqw;font-size:.95cqw;color:var(--soft)">Fiche_sulfitage_1998.pdf · scan · <b style="color:var(--ink);font-weight:500">p.&nbsp;4</b></div>
+        <div class="abs" style="left:4cqw;right:4cqw;top:3.6cqw;bottom:-2cqw;background:#F1EEE2;transform:rotate(-1.3deg);box-shadow:0 .4cqw 1.4cqw -.6cqw rgba(0,0,0,.3);padding:2cqw;font-family:'Courier New',monospace;font-size:.85cqw;color:#4a4a44;filter:contrast(.9)">
+          <div style="text-align:center;font-weight:700;margin-bottom:1cqw">TABLEAU 2 — DOSES DE MÉTABISULFITE</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);border:.1cqw solid #777">
+            <span style="border:.05cqw solid #999;padding:.4cqw">SO2 visé</span><span style="border:.05cqw solid #999;padding:.4cqw">par hL</span><span style="border:.05cqw solid #999;padding:.4cqw">pour 10 hL</span>
+            <span style="border:.05cqw solid #999;padding:.4cqw">30 mg/L</span><span style="border:.05cqw solid #999;padding:.4cqw">6 g</span><span style="border:.05cqw solid #999;padding:.4cqw">60 g</span>
+            <span style="border:.05cqw solid #999;padding:.4cqw;outline:.25cqw solid var(--lemon)">50 mg/L</span><span style="border:.05cqw solid #999;padding:.4cqw;outline:.25cqw solid var(--lemon)">10 g</span><span style="border:.05cqw solid #999;padding:.4cqw;outline:.25cqw solid var(--lemon)">100 g</span>
+            <span style="border:.05cqw solid #999;padding:.4cqw">80 mg/L</span><span style="border:.05cqw solid #999;padding:.4cqw">16 g</span><span style="border:.05cqw solid #999;padding:.4cqw">160 g</span>
+          </div>
+          <div style="margin-top:1.2cqw;outline:.25cqw solid var(--lemon);padding:.3cqw;width:max-content">Dose (g) = C (mg/L) x V (L) / 0,5 / 1000</div>
+          <div class="line" style="margin-top:1.6cqw;background:#d8d4c6"></div><div class="line" style="width:70%;background:#d8d4c6"></div>
+        </div>
+        <div class="abs" style="left:3cqw;right:3cqw;top:22.5cqw;height:.3cqw;background:var(--forest2);box-shadow:0 0 1.2cqw .4cqw rgba(44,86,64,.35)"></div>
+      </div>
+    </div>
+    <div class="sub" style="top:50.4cqw;font-size:2.6cqw"><i>Même dans un tableau scanné.</i></div>
+  </div>
+  <div class="lab"><span><b>05 · L'OCR</b></span><span>05-ocr · 40–50 s</span></div>
+  <p class="note"><b>Question tapée vite, puis le scan.</b> Une barre de lecture balaie la page scannée ; les cellules lues s'encadrent en citron et volent vers la réponse, où elles deviennent la formule. Le résultat « 100 g » est surligné en dernier.</p>
+  <span class="chip">→ la pastille 4 grandit jusqu'au plein cadre</span>
+</figure>
+
+<!-- 06 -->
+<figure>
+  <div class="cell" id="frame-06" style="background:var(--forest)">
+    <div class="sub" style="top:14cqw;font-size:7cqw;color:#F5F3EC;line-height:1">Vos documents répondent.</div>
+    <div class="sub" style="top:23.5cqw;font-size:2.8cqw;color:#C9D6CC"><i>Hébergé en France, rien n'est conservé.</i></div>
+    <div class="abs" style="left:0;right:0;top:36cqw;text-align:center;font-family:Geist;font-weight:600;font-size:4.2cqw;color:#F5F3EC;letter-spacing:-.03em">Axiome Labs<span style="display:inline-block;width:1.1cqw;height:1.1cqw;background:var(--lemon);border-radius:.2cqw;margin-left:.3cqw"></span></div>
+  </div>
+  <div class="lab"><span><b>06 · LA PROMESSE</b></span><span>06-final · 50–60 s</span></div>
+  <p class="note"><b>Le citron devient vert forêt.</b> La pastille 4 grandit et remplit l'écran. La première ligne entre, puis la seconde en italique, puis le wordmark ; son point carré est le dernier trait citron. Immobile les 4 dernières secondes, petit carillon.</p>
+  <span class="chip">fin · plan tenu</span>
+</figure>
+
+<!-- seam map -->
+<figure>
+  <div class="cell"><div class="seam" style="position:absolute;inset:0">
+    <div class="serif" style="font-size:3cqw;margin-bottom:.6cqw">Enchaînements</div>
+    <div class="row"><span class="n">01→02</span><span>le dossier rétrécit en icône</span><span class="arrow"></span></div>
+    <div class="row"><span class="n">02→03</span><span>continuité, même fenêtre</span><span class="arrow"></span></div>
+    <div class="row"><span class="n">03→04</span><span>clic sur 1, le PDF s'ouvre</span><span class="arrow"></span></div>
+    <div class="row"><span class="n">04→05</span><span>le panneau se vide</span><span class="arrow"></span></div>
+    <div class="row"><span class="n">05→06</span><span>pastille 4 → plein cadre</span><span class="arrow"></span></div>
+  </div></div>
+  <div class="lab"><span><b>ENCHAÎNEMENTS</b></span><span>une seule fenêtre de 02 à 05</span></div>
+</figure>
+
+<!-- tokens -->
+<figure>
+  <div class="cell"><div class="tok" style="position:absolute;inset:0">
+    <div>
+      <div class="sw"><i style="background:#F5F3EC"></i>papier #F5F3EC</div>
+      <div class="sw"><i style="background:#14201A"></i>encre #14201A</div>
+      <div class="sw"><i style="background:#1E3B2C"></i>forêt #1E3B2C</div>
+      <div class="sw"><i style="background:#E9F35B"></i>citron #E9F35B — preuves seulement</div>
+    </div>
+    <div>
+      <div class="serif" style="font-size:3.4cqw;line-height:1">Instrument Serif</div>
+      <div style="font-weight:500;font-size:2.2cqw;margin-top:.8cqw">Geist — interface</div>
+      <div class="mono" style="font-size:1.8cqw;margin-top:.8cqw">JetBrains Mono — p.&nbsp;187</div>
+      <div style="font-size:1.25cqw;color:var(--soft);margin-top:1.6cqw;line-height:1.5">Interdits : dégradés « IA », étincelles, emoji, robot, faux logos tiers, diaporama, mouvement sans sens.</div>
+    </div>
+  </div></div>
+  <div class="lab"><span><b>CHARTE</b></span><span>frame.md</span></div>
+</figure>
+
+</div>
+</body>
+</html>
