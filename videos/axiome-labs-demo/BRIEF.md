@@ -24,11 +24,11 @@ Scénario fourni par Briand (03/12/2026), suivi à la lettre :
 5. 40–50 s : deuxième question, dont la réponse vient d'un tableau ou d'une formule
    extraits par l'OCR.
 6. 50–60 s : écran final vert forêt. Sous-titre : « Vos documents répondent. Hébergé en
-   France, rien n'est conservé. » Logo Axiome Labs.
+   Europe, rien n'est conservé. » Logo Cambium Labs.
 
 ## Assets
 
-- Logo : aucun fichier fourni. Wordmark typographique « Axiome Labs » composé pour le film,
+- Logo : aucun fichier fourni. Wordmark typographique « Cambium Labs » composé pour le film,
   à remplacer par le vrai logo quand il existera.
 - Polices : Geist pour tout le texte (demande de Briand, 03/12/2026, reprise des films Alice),
   JetBrains Mono (Google Fonts, OFL) pour les noms de fichiers ; en local dans assets/fonts.
@@ -41,5 +41,9 @@ Scénario fourni par Briand (03/12/2026), suivi à la lettre :
 
 ## Notes
 
-- Interface Axiome reconstruite pour le film (aucune capture du vrai produit dans le dépôt).
+- 04/12/2026 : la marque devient Cambium Labs (wordmark final et barre de titre). Slogan de fin
+  aligné sur le site : « Hébergé en Europe » (le site dit « Hébergé en Europe » / « 100 % UE »).
+  Écran final : texte `#FBF4EF` sur `#1E3A2B`.
+
+- Interface Cambium reconstruite pour le film (aucune capture du vrai produit dans le dépôt).
 - Les chiffres réglementaires affichés sont à faire valider par Briand avant diffusion.

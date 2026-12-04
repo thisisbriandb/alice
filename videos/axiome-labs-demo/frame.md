@@ -1,4 +1,4 @@
-# Axiome Labs — charte du film
+# Cambium Labs — charte du film
 
 Concept : **le surligneur.** Un seul geste traverse le film : le trait citron qui marque une
 citation dans la réponse, puis le passage dans le PDF, puis les cellules lues par l'OCR, et

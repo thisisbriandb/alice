@@ -15,7 +15,7 @@ source à la page près. Pas de voix off : le texte à l'écran porte tout. Brui
 
 - **Fil conducteur** : le trait citron. Il marque les citations (3), le passage du PDF (4),
   les cellules lues par l'OCR (5), puis devient le point du logo (6).
-- **Une seule fenêtre** : de la scène 2 à la 5, c'est la même fenêtre Axiome, centrée, qui
+- **Une seule fenêtre** : de la scène 2 à la 5, c'est la même fenêtre Cambium, centrée, qui
   évolue. Le PDF s'ouvre en panneau à droite de la réponse (scène 4), sans changer d'écran.
 - **Plan tenu** : la fin de la scène 4 (passage surligné, rien ne bouge 1,5 s) et la fin de
   la scène 6.
@@ -31,7 +31,7 @@ source à la page près. Pas de voix off : le texte à l'écran porte tout. Brui
 ## Still open
 
 - Chiffres réglementaires et page du règlement à confirmer.
-- Vrai logo Axiome Labs à fournir s'il existe.
+- Vrai logo Cambium Labs à fournir s'il existe.
 
 ## Frame 1 — Le dossier (0–5 s)
 
@@ -51,14 +51,14 @@ question.* » en italique. Pas de citron ici.
 
 ## Frame 2 — La question (5–15 s)
 
-- scene: La fenêtre Axiome monte ; on tape la question métier ; la recherche parcourt les sources
+- scene: La fenêtre Cambium monte ; on tape la question métier ; la recherche parcourt les sources
 - duration: 10s
 - transition_in: le dossier rétrécit et devient l'icône « 2 000 documents » de la fenêtre
 - status: animated
 - src: compositions/frames/02-fenetre.html
 - sfx: frappe clavier (5,6–11 s), clic sur Entrée
 
-La fenêtre Axiome (1440 × 820) monte au centre. Barre de question vide, curseur. La
+La fenêtre Cambium (1440 × 820) monte au centre. Barre de question vide, curseur. La
 question se tape à vitesse humaine : « Quelle est la teneur maximale en SO₂ autorisée pour
 un cidre bouché ? ». Entrée. Sous la barre : « Recherche dans 2 000 documents… » et une
 rangée de noms de fichiers qui défilent en mono, trois d'entre eux restent (retenus).
@@ -112,7 +112,7 @@ Sous-titre : « Même dans un tableau scanné. »
 
 ## Frame 6 — La promesse (50–60 s)
 
-- scene: Écran vert forêt, sous-titre, logo Axiome Labs
+- scene: Écran vert forêt, sous-titre, logo Cambium Labs
 - duration: 10s
 - transition_in: la pastille [4] grandit et remplit l'écran, du citron au vert forêt
 - status: animated
@@ -120,6 +120,6 @@ Sous-titre : « Même dans un tableau scanné. »
 - sfx: petit carillon à l'apparition du logo
 
 Fond `forest` plein. Sous-titre en Instrument Serif blanc cassé, deux lignes :
-« Vos documents répondent. » puis, plus petit : « Hébergé en France, rien n'est conservé. »
-Puis le wordmark « Axiome Labs » ; le point final citron (le surligneur, une dernière
+« Vos documents répondent. » puis, plus petit : « Hébergé en Europe, rien n'est conservé. »
+Puis le wordmark « Cambium Labs » ; le point final citron (le surligneur, une dernière
 fois). Tenu immobile les 4 dernières secondes.
