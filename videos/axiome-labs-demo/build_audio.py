@@ -104,10 +104,13 @@ for i in range(3):
     put("pop", FLY + 0.75 + i * 0.12, 0.35)
 put("shimmer", FLY + 2.2, 0.25)
 
-# 06 — plein cadre vert, point final, carillon
+# 06 — plein cadre vert, puis le logo Cambium Labs se construit (mot horizontal, mot vertical, arc)
+F = 49.6
 put("whoosh", 49.65, 0.45)
-put("pop_hi", 49.6 + 4.6, 0.4)
-put("chime", 49.6 + 4.62, 0.55)
+put("swipe", F + 4.35, 0.4)
+put("swipe", F + 4.75, 0.3)
+put("shimmer", F + 5.25, 0.3)
+put("chime", F + 6.1, 0.55)
 
 peak = float(np.max(np.abs(mix)))
 if peak > 0.95:

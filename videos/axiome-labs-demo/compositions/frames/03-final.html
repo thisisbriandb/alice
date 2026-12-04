@@ -3,6 +3,7 @@
     <style>
       @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Regular.woff2") format("woff2"); font-weight: 400; }
       @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-SemiBold.woff2") format("woff2"); font-weight: 600; }
+      @font-face { font-family: "Archivo"; src: url("assets/fonts/Archivo-Variable.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
       #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
       #root .clip { position: absolute; inset: 0; }
       #root .seed { position: absolute; left: 304px; top: 714px; width: 38px; height: 38px; border-radius: 9px; background: #E9F35B; }
@@ -10,8 +11,9 @@
       #root .l1 { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-family: "Geist", sans-serif; font-weight: 600; font-size: 132px; letter-spacing: -0.04em; line-height: 1; color: #FBF4EF; white-space: nowrap; }
       #root .l1 span { display: inline-block; opacity: 0; }
       #root .l2 { position: absolute; left: 0; right: 0; top: 486px; text-align: center; font-family: "Geist", sans-serif; font-weight: 400; font-size: 52px; letter-spacing: -0.015em; color: #C9D6CC; white-space: nowrap; opacity: 0; }
-      #root .mark { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-family: "Geist", sans-serif; font-weight: 600; font-size: 92px; letter-spacing: -0.035em; color: #FBF4EF; white-space: nowrap; opacity: 0; }
-      #root .mark i { display: inline-block; width: 22px; height: 22px; background: #E9F35B; border-radius: 4px; margin-left: 6px; vertical-align: 0; }
+      /* Cambium Labs logo, redrawn as vectors from assets/brand/cambium-logo-source.png (644 x 600 units) */
+      #root .logo { position: absolute; left: 606px; top: 304px; width: 708px; height: 660px; overflow: visible; }
+      #root .logo text { font-family: "Archivo", sans-serif; }
     </style>
 
     <div id="fin" class="clip" data-start="0" data-duration="10.4" data-track-index="0">
@@ -19,7 +21,28 @@
       <div id="field" class="field"></div>
       <div class="l1" id="l1"><span>Vos</span> <span>documents</span> <span>répondent.</span></div>
       <div class="l2" id="l2">Hébergé en Europe, rien n'est conservé.</div>
-      <div class="mark" id="mark">Cambium Labs<i id="dot"></i></div>
+
+      <svg id="logo" class="logo" viewBox="0 0 644 600" data-layout-ignore aria-label="Cambium Labs">
+        <defs>
+          <clipPath id="clipH"><rect id="clipHr" x="0" y="150" width="0" height="130" /></clipPath>
+          <clipPath id="clipV"><rect id="clipVr" x="200" y="0" width="100" height="0" /></clipPath>
+          <linearGradient id="arcg" gradientUnits="userSpaceOnUse" x1="584" y1="276" x2="312" y2="552">
+            <stop offset="0" stop-color="#C6F432" stop-opacity=".55" />
+            <stop offset=".45" stop-color="#C6F432" />
+            <stop offset="1" stop-color="#C6F432" stop-opacity=".35" />
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#clipH)">
+          <text x="16" y="254" font-size="80" style="font-weight: 900; font-stretch: 125%" textLength="620" lengthAdjust="spacingAndGlyphs" fill="#000">CAMBIUM</text>
+        </g>
+        <g clip-path="url(#clipV)">
+          <g transform="translate(218,16) rotate(90)">
+            <text x="0" y="0" font-size="80" style="font-weight: 900; font-stretch: 125%" textLength="576" lengthAdjust="spacingAndGlyphs" fill="#000">CA<tspan fill="none">M</tspan>BIUM</text>
+          </g>
+        </g>
+        <path id="arc" d="M584,276 A272,272 0 0 1 312,548" pathLength="1" fill="none" stroke="url(#arcg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" />
+        <text id="labs" x="500" y="592" font-size="84" style="font-weight: 170; font-stretch: 62%" textLength="100" lengthAdjust="spacingAndGlyphs" fill="#000" opacity="0">LABS</text>
+      </svg>
     </div>
 
     <script src="assets/vendor/gsap.min.js"></script>
@@ -34,10 +57,17 @@
 
         tl.fromTo("#l1 span", { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.16 }, 1.1);
         tl.fromTo("#l2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 2.5);
-        tl.fromTo("#mark", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 3.7);
-        // the last lemon stroke: the full stop drops in
-        tl.fromTo("#dot", { y: -140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.in" }, 4.15);
-        tl.to("#dot", { scaleY: 0.7, scaleX: 1.2, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "50% 100%" }, 4.6);
+
+        // the promise steps up to make room for the logo
+        tl.to("#l1", { y: -200, scale: 0.52, duration: 0.85, ease: "expo.inOut", transformOrigin: "50% 50%" }, 3.9);
+        tl.to("#l2", { y: -272, scale: 0.72, duration: 0.85, ease: "expo.inOut", transformOrigin: "50% 50%" }, 3.95);
+
+        // logo builds like a crossword: the word across, the word down through its M, then the arc
+        tl.to("#clipHr", { attr: { width: 644 }, duration: 0.75, ease: "expo.out" }, 4.35);
+        tl.fromTo("#logo", { y: 18 }, { y: 0, duration: 0.9, ease: "power3.out" }, 4.35);
+        tl.to("#clipVr", { attr: { height: 600 }, duration: 0.85, ease: "expo.out" }, 4.75);
+        tl.to("#arc", { attr: { "stroke-dashoffset": 0 }, duration: 1.0, ease: "power2.inOut" }, 5.25);
+        tl.fromTo("#labs", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 6.0);
 
         tl.to({}, { duration: 10.4 }, 0);
         window.__timelines = window.__timelines || {};
