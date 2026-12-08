@@ -41,6 +41,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from app.agents.discovery.deduplicator import compute_fingerprint
 from app.agents.discovery.france_travail_task import _get_or_create_company
 from app.agents.discovery.qualification import heuristic_qualify
+from app.agents.discovery.freshness import still_listed
 from app.database import async_session
 from app.models.job_posting import (
     ApplyChannel, ApplyComplexity, ContractType, JobPosting, PostingStatus, RemotePolicy,
@@ -290,7 +291,7 @@ async def collect(client: httpx.AsyncClient | None = None, limit: int | None = M
         async with async_session() as session:
             if seen:
                 await session.execute(
-                    update(JobPosting).where(JobPosting.external_id.in_(seen)).values(last_seen_at=now)
+                    update(JobPosting).where(JobPosting.external_id.in_(seen)).values(last_seen_at=now, **still_listed())
                 )
             # Plus au sitemap (ou trop ancienne) : retirée.
             await session.execute(

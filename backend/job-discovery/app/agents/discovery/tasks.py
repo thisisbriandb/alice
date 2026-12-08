@@ -4,7 +4,7 @@ Discovery Celery tasks — daily job scraping for all resolved companies.
 
 import asyncio
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from celery.signals import worker_ready
 from sqlalchemy import func, select, update
@@ -866,3 +866,76 @@ def collect_werecruit():
         return loop.run_until_complete(collect())
     finally:
         _release(loop)
+
+
+# ── Rattrapage après un arrêt ─────────────────────────────────────────────
+#
+# Les collectes ne tournent qu'entre 2 h et 7 h. Un service relancé dans la
+# journée après un arrêt laissait le stock vieux jusqu'au lendemain : la
+# page Communauté (offres vues dans les 10 derniers jours) restait vide et
+# Alice ne trouvait plus rien.
+
+#: Au-delà, au démarrage d'un worker, les collectes du jour sont lancées.
+CATCH_UP_AFTER = timedelta(hours=20)
+
+
+async def _last_collection() -> datetime | None:
+    """
+    Date de la plus ancienne des collectes planifiées : ATS et agrégateurs.
+    Les offres France Travail ne comptent pas : la recherche d'un candidat
+    les rafraîchit en journée, même quand le beat ne tourne plus.
+    """
+    from app.agents.discovery.freshness import PLATFORMS
+    from app.models.external_listing import ExternalListing
+
+    async with async_session() as session:
+        ats = (await session.execute(
+            select(func.max(Company.last_scraped_at)).where(Company.ats_type.in_(PLATFORMS))
+        )).scalar()
+        listings = (await session.execute(select(func.max(ExternalListing.last_seen_at)))).scalar()
+    known = [d for d in (ats, listings) if d is not None]
+    return min(known) if known else None
+
+
+@celery_app.task(name="app.agents.discovery.tasks.catch_up_collections")
+def catch_up_collections(force: bool = False):
+    """Relance les collectes du jour si les dernières datent de plus de 20 heures."""
+    loop = asyncio.new_event_loop()
+    try:
+        last = loop.run_until_complete(_last_collection())
+    finally:
+        _release(loop)
+    now = datetime.now(timezone.utc)
+    if not force and last is not None and now - last < CATCH_UP_AFTER:
+        return {"skipped": True, "last_collection": last.isoformat()}
+
+    from celery import chain
+
+    logger.info("Collectes en retard (dernière : %s) : rattrapage", last)
+    steps = (
+        collect_aggregators, collect_inrae, collect_csp, collect_werecruit,
+        ingest_france_travail_daily, scrape_all_greenhouse, scrape_all_lever,
+        scrape_all_ashby, scrape_all_workable, scrape_all_recruitee,
+        collect_taleez, qualify_and_match_jobs, rematch_all_candidates,
+    )
+    # Une tâche par étape, enchaînées : la qualification et la renotation
+    # passent après les collectes, et chaque étape reste aussi courte que
+    # celles du beat (une seule tâche de plusieurs heures serait redistribuée
+    # par Redis au bout d'une heure, avec task_acks_late).
+    chain(*(step.si() for step in steps)).apply_async()
+    return {"started": [step.name.rsplit(".", 1)[-1] for step in steps]}
+
+
+@worker_ready.connect
+def _catch_up_after_downtime(sender=None, **_):
+    """Un seul rattrapage à la fois, même avec plusieurs workers."""
+    try:
+        import redis
+
+        client = redis.Redis.from_url(settings.redis_url)
+        first = client.set("alice:catch-up-collections", "1", nx=True, ex=6 * 3600)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("Rattrapage des collectes non vérifié : %s", e)
+        return
+    if first:
+        catch_up_collections.delay()

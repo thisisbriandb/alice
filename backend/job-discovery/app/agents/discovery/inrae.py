@@ -33,6 +33,7 @@ from app.agents.discovery.contact_extract import is_valid_email
 from app.agents.discovery.deduplicator import compute_fingerprint
 from app.agents.discovery.france_travail_task import _get_or_create_company
 from app.agents.discovery.qualification import heuristic_qualify
+from app.agents.discovery.freshness import still_listed
 from app.database import async_session
 from app.models.job_posting import (
     ApplyChannel, ApplyComplexity, ContractType, JobPosting, PostingStatus, RemotePolicy,
@@ -303,7 +304,7 @@ async def collect(client: httpx.AsyncClient | None = None, limit: int | None = N
         async with async_session() as session:
             if stale_ok:
                 await session.execute(
-                    update(JobPosting).where(JobPosting.source_url.in_(stale_ok)).values(last_seen_at=now)
+                    update(JobPosting).where(JobPosting.source_url.in_(stale_ok)).values(last_seen_at=now, **still_listed())
                 )
             # Ce que le sitemap ne liste plus est retiré.
             await session.execute(
