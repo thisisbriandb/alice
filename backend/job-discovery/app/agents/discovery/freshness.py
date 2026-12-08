@@ -74,11 +74,34 @@ async def _refresh() -> None:
 EXPIRE_AFTER = timedelta(days=45)
 
 
+def still_listed() -> dict:
+    """
+    Valeurs à poser sur une offre qu'une source liste encore : une offre
+    expirée redevient active. Sans cela, une offre connue et inchangée
+    (seule sa date de passage est mise à jour) restait expirée pour toujours,
+    et un arrêt prolongé des collectes vidait le stock pour de bon.
+    """
+    from sqlalchemy import case, cast
+
+    from app.models.job_posting import JobPosting, PostingStatus
+
+    return {"status": case(
+        (JobPosting.status == PostingStatus.EXPIRED,
+         cast(PostingStatus.ACTIVE, JobPosting.status.type)),
+        else_=JobPosting.status,
+    )}
+
+
 async def expire_stale_postings() -> int:
     """
     Passe en EXPIRED les offres qu'aucune collecte n'a revues depuis longtemps :
     sans cela, une offre retirée restait « active » pour toujours et Alice
     pouvait encore y postuler. Renvoie le nombre d'offres expirées.
+
+    Seulement si les collectes tournent : après un arrêt du service, « pas
+    revue depuis 45 jours » veut dire « pas cherchée », pas « retirée ». Sans
+    collecte récente, rien n'expire ; la passe suivante, une fois le stock
+    revu, fait le tri.
     """
     from sqlalchemy import update
 
@@ -86,10 +109,18 @@ async def expire_stale_postings() -> int:
 
     try:
         async with async_session() as session:
+            now = datetime.now(timezone.utc)
+            last = (await session.execute(
+                select(func.max(Company.last_scraped_at))
+                .where(Company.ats_type.in_(PLATFORMS))
+            )).scalar()
+            if last is None or now - last > STALE_AFTER:
+                logger.info("Expiration des offres reportée : aucune collecte ATS récente")
+                return 0
             result = await session.execute(
                 update(JobPosting)
                 .where(JobPosting.status == PostingStatus.ACTIVE)
-                .where(JobPosting.last_seen_at < datetime.now(timezone.utc) - EXPIRE_AFTER)
+                .where(JobPosting.last_seen_at < now - EXPIRE_AFTER)
                 .values(status=PostingStatus.EXPIRED)
             )
             await session.commit()

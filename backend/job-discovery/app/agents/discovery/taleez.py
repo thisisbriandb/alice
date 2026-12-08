@@ -45,6 +45,7 @@ from app.agents.discovery.france_travail_task import (
     ANONYMOUS_NAME, _get_or_create_company, _slugify,
 )
 from app.agents.discovery.qualification import heuristic_qualify
+from app.agents.discovery.freshness import still_listed
 from app.database import async_session
 from app.models.job_posting import (
     ApplyChannel,
@@ -327,7 +328,7 @@ async def collect(client: httpx.AsyncClient | None = None, limit: int | None = M
         async with async_session() as session:
             if seen:
                 await session.execute(
-                    update(JobPosting).where(JobPosting.external_id.in_(seen)).values(last_seen_at=now)
+                    update(JobPosting).where(JobPosting.external_id.in_(seen)).values(last_seen_at=now, **still_listed())
                 )
             await session.execute(
                 update(JobPosting)

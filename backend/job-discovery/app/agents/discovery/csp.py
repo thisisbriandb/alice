@@ -46,6 +46,7 @@ from app.agents.discovery.contact_extract import is_valid_email
 from app.agents.discovery.deduplicator import compute_fingerprint
 from app.agents.discovery.france_travail_task import _get_or_create_company
 from app.agents.discovery.qualification import heuristic_qualify
+from app.agents.discovery.freshness import still_listed
 from app.database import async_session
 from app.models.job_posting import (
     ApplyChannel, ApplyComplexity, ContractType, JobPosting, PostingStatus, RemotePolicy,
@@ -355,7 +356,7 @@ async def collect(client: httpx.AsyncClient | None = None, limit: int | None = M
         async with async_session() as session:
             if seen:
                 await session.execute(
-                    update(JobPosting).where(JobPosting.external_id.in_(seen)).values(last_seen_at=now)
+                    update(JobPosting).where(JobPosting.external_id.in_(seen)).values(last_seen_at=now, **still_listed())
                 )
             # La liste ne couvre que 48 heures : une offre absente n'est pas
             # retirée. On ferme celles dont la date limite est passée ; les
