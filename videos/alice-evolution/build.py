@@ -54,11 +54,11 @@ def grand_mot(mot, start, dur, track=6):
     js.append(f'tl.fromTo("#{i}", {{opacity:0, scale:0.92}}, {{opacity:1, scale:1, duration:0.35, ease:"expo.out"}}, {start});')
 
 
-def ecran(video, start, dur, rate=1.0, track=2):
+def ecran(video, start, dur, rate=1.0, track=2, masque=False):
     """Capture réelle d'Alice dans un écran flottant, halo vert (le halo arc-en-ciel de Sol, en couleurs d'Alice)."""
     i, h, v = uid("s"), uid("h"), uid("v")
     clip(f'<div id="{h}" class="halo"></div><div id="{i}" class="screen"></div>', start, dur, cls="light", track=track)
-    body.append(f'<video id="{v}" class="scrvid" src="assets/video/{video}.mp4" muted playsinline '
+    body.append(f'<video id="{v}" class="scrvid{' fade' if masque else ''}" src="assets/video/{video}.mp4" muted playsinline '
                 f'data-start="{start:.3f}" data-duration="{dur:.3f}" data-playback-rate="{rate}" data-track-index="{track + 1}"></video>')
     for el in (i, v):
         js.append(f'tl.fromTo("#{el}", {{opacity:0, y:40, scale:0.95}}, {{opacity:1, y:0, scale:1, duration:0.6, ease:"expo.out"}}, {start});')
@@ -189,19 +189,21 @@ clip(f'<div class="logo" id="{lid}"><div class="eyes">{EYES}</div><div class="na
 js.append(f'tl.fromTo("#{lid}", {{opacity:0, scale:0.92}}, {{opacity:1, scale:1, duration:0.6, ease:"expo.out"}}, 64.0);')
 
 # ---------------------------------------------------------------- 1:06 le produit
-ecran("chat-a", 66.0, 3.1)
-ecran("chat-b", 69.1, 2.9, rate=1.0)
-legende("Elle cherche les offres faites pour toi, et prépare tout.", 66.0, 6.0, taille=40, sombre=True)
-ecran("candidatures", 72.0, 3.0, rate=0.68)
-legende("L'offre, trouvée.", 72.0, 3.0, sombre=True)
-ecran("canvas", 75.0, 3.0, rate=0.42)   # 0–1,3 s de la capture : le CV adapté, avant le passage à l'envoi
-legende("Le CV, adapté.", 75.0, 3.0, sombre=True)
-ecran("extension", 78.0, 3.0, rate=1.0)
-legende("Le formulaire, rempli.", 78.0, 3.0, sombre=True)
-ecran("chat-b", 81.0, 2.4, rate=1.0)
-legende("Tout est prêt.", 81.0, 2.4, sombre=True)
-clip('<div class="halo still"></div>', 83.4, 4.6, cls="light", track=2)
-legende("Rien ne part sans ton accord.", 83.4, 4.6, pos="centre", taille=64, sombre=True)
+# Extraits préparés par prep_ecrans.py : cadre fixe qui ne coupe aucun texte, chaque extrait = une action entière.
+ecran("e_demande", 66.0, 3.1)                     # elle tape sa demande
+ecran("e_reponse", 69.1, 3.5)                     # Alice répond : 4 offres, 92 %
+legende("Elle cherche les offres faites pour toi, et prépare tout.", 66.0, 6.6, taille=40, sombre=True)
+ecran("e_offres", 72.6, 2.6, masque=True)         # la liste, à valider
+legende("L'offre, trouvée.", 72.6, 2.6, sombre=True)
+ecran("e_cv", 75.2, 3.0)                          # CV adapté (PDF), la lettre
+legende("Le CV, adapté.", 75.2, 3.0, sombre=True)
+ecran("e_formulaire", 78.2, 3.0)                  # l'extension remplit le formulaire
+legende("Le formulaire, rempli.", 78.2, 3.0, sombre=True)
+ecran("e_accord", 81.2, 3.0)                      # « Je postule chez Atelier Nord ? » → Vas-y
+legende("Tout est prêt.", 81.2, 1.4, sombre=True)
+legende("Rien ne part sans ton accord.", 82.6, 3.0, sombre=True)
+ecran("e_envoye", 84.2, 3.0)                      # « Candidature envoyée à Atelier Nord. »
+clip('<div class="halo still"></div>', 87.2, 0.8, cls="light", track=2)
 
 # ---------------------------------------------------------------- 1:28 le musée
 photo("musee_large", 88.0, 2.3, zoom=(1.0, 1.05))
@@ -271,12 +273,13 @@ body { background: #000; }
 .offre { background: rgba(255,255,255,0.95); color: #1b1b1b; border-radius: 18px; padding: 26px 22px; height: 180px; display: flex; flex-direction: column; justify-content: space-between; font-size: 24px; }
 .offre span { color: #666; font-size: 20px; }
 .cvfloat { position: absolute; left: 290px; top: 200px; width: 500px; border-radius: 8px; box-shadow: 0 40px 140px rgba(0,0,0,0.7); }
-.halo { position: absolute; left: 170px; top: 70px; width: 740px; height: 980px; border-radius: 50%;
+.halo { position: absolute; left: 110px; top: 40px; width: 860px; height: 1010px; border-radius: 50%;
         background: conic-gradient(from 0deg, #2FBF86, #9FE8C8, #0E7A5A, #CFF5E4, #2FBF86); filter: blur(70px); opacity: 0.8; }
+.scrvid.fade { -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent); mask-image: linear-gradient(to bottom, #000 88%, transparent); }
 .halo.still { opacity: 0.35; left: 170px; top: 180px; }
-.screen { position: absolute; left: 230px; top: 80px; width: 620px; height: 878px; border-radius: 34px; overflow: hidden; background: #FAFAF8;
+.screen { position: absolute; left: 160px; top: 70px; width: 760px; height: 950px; border-radius: 34px; overflow: hidden; background: #FAFAF8;
           box-shadow: 0 0 0 1.5px rgba(0,0,0,0.06), 0 50px 120px rgba(0,0,0,0.25); }
-.scrvid { position: absolute; left: 230px; top: 80px; width: 620px; height: 878px; border-radius: 34px; object-fit: cover; z-index: 4; }
+.scrvid { position: absolute; left: 160px; top: 70px; width: 760px; height: 950px; border-radius: 34px; object-fit: cover; z-index: 4; }
 .eyesbig svg { width: 520px; height: 260px; }
 .logo { display: flex; flex-direction: column; align-items: center; color: #111; }
 .eyes { width: 220px; height: 220px; border-radius: 50%; background: #ECF4F0; display: flex; align-items: center; justify-content: center; }
