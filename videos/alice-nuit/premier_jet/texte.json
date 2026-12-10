@@ -1,0 +1,97 @@
+[
+ {
+  "t": "Tu sais, petit…",
+  "pause": 0.9,
+  "plan": 1
+ },
+ {
+  "t": "À ton âge, je *marchais*. Tous les matins.",
+  "pause": 0.7,
+  "plan": 2
+ },
+ {
+  "t": "Je frappais aux portes. Une par une.",
+  "pause": 0.7,
+  "plan": 3
+ },
+ {
+  "t": "J'écrivais mes lettres à la main… et je recommençais quand l'encre *bavait*.",
+  "pause": 0.8,
+  "plan": 4
+ },
+ {
+  "t": "Cent portes. Parfois *une* qui s'ouvrait.",
+  "pause": 0.8,
+  "plan": 5
+ },
+ {
+  "t": "On ne connaissait pas d'autre chemin.",
+  "pause": 0.5,
+  "plan": 6
+ },
+ {
+  "t": "Alors on appelait ça du *courage*.",
+  "pause": 1.4,
+  "plan": 6
+ },
+ {
+  "t": "Et puis le monde a changé.",
+  "pause": 0.6,
+  "plan": 7
+ },
+ {
+  "t": "On avait le *feu*…",
+  "pause": 0.35,
+  "plan": 8
+ },
+ {
+  "t": "puis la *bougie*…",
+  "pause": 0.35,
+  "plan": 9
+ },
+ {
+  "t": "puis l'*ampoule*.",
+  "pause": 0.7,
+  "plan": 10
+ },
+ {
+  "t": "Personne n'est resté près du feu par *fierté*.",
+  "pause": 1.4,
+  "plan": 11
+ },
+ {
+  "t": "Toi, tu marches *encore*, petit.",
+  "pause": 0.7,
+  "plan": 12
+ },
+ {
+  "t": "Tu frappes aux mêmes portes, la nuit, sur ton écran.",
+  "pause": 0.6,
+  "plan": 13
+ },
+ {
+  "t": "Tu réécris la même lettre, *cent* fois.",
+  "pause": 0.9,
+  "plan": 14
+ },
+ {
+  "t": "Ce n'est pas du courage, ça.",
+  "pause": 0.5,
+  "plan": 15
+ },
+ {
+  "t": "C'est juste que personne ne t'a montré l'*autre* *chemin*.",
+  "pause": 1.2,
+  "plan": 15
+ },
+ {
+  "t": "*Suis* *ton* *époque*.",
+  "pause": 1.0,
+  "plan": 16
+ },
+ {
+  "t": "Laisse quelqu'un chercher avec toi… et *dors*.",
+  "pause": 2.5,
+  "plan": 17
+ }
+]
