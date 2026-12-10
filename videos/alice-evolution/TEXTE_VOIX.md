@@ -4,7 +4,8 @@ Structure calquée sur la pub Sol (108 s), minutage identique. Les mots du texte
 
 | t | Texte | Image |
 |---|---|---|
-| 0:00 | Tout ce qu'on fabrique évolue. | noir |
+| 0:00 | — | hook : trait lumineux puis 4 flashs de 0,2 s (braise, cellule, Terre, doigt) |
+| 0:01 | Tout ce qu'on fabrique évolue. | noir, les mots tombent au rythme de la voix |
 | 0:03 | Ce n'est pas un choix. | noir |
 | 0:05 | La lumière, | même main : lampe à huile → lampe du téléphone |
 | 0:07 | les cartes, | même voiture : carte routière → GPS |

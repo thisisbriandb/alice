@@ -2,7 +2,7 @@
 import numpy as np, subprocess, json, sys
 SR = 44100
 CH = [  # début, fin dans la voix ; temps de pose dans le film ; texte attendu
- (0.00, 1.56, 0.3, "Tout ce qu'on fabrique évolue."), (1.92, 2.68, 3.0, "Ce n'est pas un choix."),
+ (0.00, 1.56, 1.0, "Tout ce qu'on fabrique évolue."), (1.92, 2.68, 3.0, "Ce n'est pas un choix."),
  (3.22, 4.02, 5.1, "La lumière,"), (4.28, 4.88, 7.4, "les cartes,"), (5.34, 5.99, 9.7, "l'argent,"),
  (6.28, 7.06, 12.0, "la musique,"), (7.27, 8.08, 14.4, "le téléphone,"), (8.42, 9.06, 16.7, "l'ordinateur."),
  (9.63, 9.96, 19.2, "Et ça ?"), (10.39, 11.48, 21.0, "Oh, ça a évolué."), (11.82, 12.40, 22.5, "Sans arrêt."),
