@@ -3,7 +3,7 @@
 v2 : la mise en mouvement. Ce que Sol fait et que la v1 n'avait pas :
   - un hook : 4 flashs de 0,2 s avant le premier mot, puis le texte qui tombe mot à mot AU RYTHME DE LA VOIX ;
   - la phrase qui se déforme (vague + flou) juste avant la coupe ;
-  - sous chaque grand mot, 4 époques en raccord (~0,6 s chacune) au lieu de 2 ;
+  - sous chaque grand mot, 4 époques (~0,6 s chacune), chacune montrée avec le support de son époque ;
   - collages qui volent autour d'un texte centré, interfaces inclinées en 3D avec vignette, surligneur,
     compteur qui s'emballe puis pluie de CV, notifications qui s'empilent ;
   - le point de « Jusqu'à maintenant. » qui devient le premier œil d'Alice ; flash → logo tapé lettre à lettre ;
@@ -59,6 +59,7 @@ def uid(p):
 
 def clip(inner, start, dur, cls="", style="", track=0):
     i = uid("c")
+    start, dur = round(start, 3), round(start + dur, 3) - round(start, 3)   # arrondir début ET fin : pas d'image noire entre deux plans
     body.append(f'<div id="{i}" class="clip {cls}" style="{style}" data-start="{start:.3f}" data-duration="{dur:.3f}" data-track-index="{track}">{inner}</div>')
     return i
 
@@ -106,9 +107,9 @@ def deforme(ids, t, seed=3):
                   f'filter:"blur({r.uniform(1.5, 4):.1f}px)", duration:0.24, ease:"power2.in"}}, {t:.3f});')
 
 
-def grand_mot(mot, start, dur, track=6):
+def grand_mot(mot, start, dur, track=6, pos="centre"):
     i = uid("g")
-    clip(f'<div id="{i}" class="big">{html.escape(mot)}</div>', start, dur, cls="center", track=track)
+    clip(f'<div id="{i}" class="big">{html.escape(mot)}</div>', start, dur, cls=f"center mot-{pos}", track=track)
     js.append(f'tl.fromTo("#{i}", {{scale:1.07}}, {{scale:1, duration:0.35, ease:"expo.out"}}, {start});')
 
 
@@ -161,14 +162,65 @@ mots_choix = legende("Ce n'est pas un choix.", 3.0, 2.0, pos="centre", taille=56
 deforme(mots_choix, 4.76)
 
 # =================================================================== 0:05 la lignée
-# Un mot fixe, 4 époques dessous en raccord (même main, même cadrage), la caméra pousse sans s'arrêter.
-lignees = [("Lumière", "lumiere"), ("Cartes", "carte"), ("Argent", "argent"),
-           ("Musique", "musique"), ("Téléphone", "telephone"), ("Ordinateur", "ordi")]
+# Comme chez Sol, chaque époque est montrée avec le SUPPORT de son époque : gravure ou peinture, photo d'archive N&B,
+# couleur passée au flash, photo produit sur fond uni — et, pour la dernière, un vrai écran construit ici en HTML.
+# Les cadrages changent (pleine page, objet détouré, collage) et le grand mot change de hauteur d'une lignée à l'autre.
+ROUTE = '<polyline points="{p}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" id="{i}"/>'
+
+
+def plan_collage(t0, dur):
+    """Cartes, années 70-2000 : plan papier, vue satellite, carte de randonnée posés en vrac, un trajet rouge se trace dessus."""
+    i, r = uid("col"), uid("rt")
+    pieces = [("piece_plan", 50, 360, 420, 520, -5), ("piece_sat", 360, 300, 380, 480, 3), ("piece_topo", 640, 420, 390, 470, -2)]
+    html_p = "".join(f'<img class="piece" id="{i}{k}" src="assets/jpg/{n}.jpg" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({a}deg)">'
+                     for k, (n, x, y, w, h, a) in enumerate(pieces))
+    svg = f'<svg class="route" viewBox="0 0 1080 1350">{ROUTE.format(p="110,820 260,700 330,760 520,560 600,640 760,520 900,690 980,610", c="#E5484D", w=12, i=r)}</svg>'
+    clip(f'<div class="collage">{html_p}{svg}</div>', t0, dur, cls="noir", track=0)
+    for k in range(3):
+        js.append(f'tl.fromTo("#{i}{k}", {{opacity:0, y:40, scale:1.08}}, {{opacity:1, y:0, scale:1, duration:0.18, ease:"expo.out"}}, {t0 + k * 0.06:.3f});')
+    js.append(f'tl.fromTo("#{r}", {{strokeDasharray:1, strokeDashoffset:1}}, {{strokeDashoffset:0, duration:{dur - 0.15:.2f}, ease:"power1.inOut"}}, {t0 + 0.12:.3f});')
+
+
+def plan_gps(t0, dur):
+    """Cartes, aujourd'hui : un téléphone, la vue satellite, l'itinéraire qui avance."""
+    r, dot = uid("rt"), uid("dot")
+    svg = f'<svg class="route" viewBox="0 0 560 1180">{ROUTE.format(p="280,1050 280,860 170,760 210,560 380,430 330,250", c="#2F7BF6", w=16, i=r)}<circle id="{dot}" cx="330" cy="250" r="20" fill="#fff" stroke="#2F7BF6" stroke-width="8"/></svg>'
+    clip(f'<div class="phone"><img src="assets/jpg/piece_sat.jpg">{svg}<div class="eta"><b>14 min</b><span>Arrivée 18:42 · 6,2 km</span></div></div>', t0, dur, cls="center gris", track=0)
+    js.append(f'tl.fromTo("#{r}", {{strokeDasharray:1, strokeDashoffset:1}}, {{strokeDashoffset:0, duration:0.4, ease:"power2.out"}}, {t0:.3f});')
+    js.append(f'tl.fromTo("#{dot}", {{scale:0, transformOrigin:"50% 50%"}}, {{scale:1, duration:0.2, ease:"back.out(3)"}}, {t0 + 0.3:.3f});')
+
+
+def plan_lecteur(t0, dur):
+    """Musique, aujourd'hui : un lecteur, la pochette, la barre qui avance."""
+    b = uid("bar")
+    clip(f'<div class="player"><div class="cover"><img src="assets/jpg/musique_m.jpg"></div><div class="ttl"><b>Mix 98 — face A</b><span>Lecture en cours</span></div>'
+         f'<div class="prog"><i id="{b}"></i></div><div class="tm"><span>1:22</span><span>-1:51</span></div>'
+         f'<div class="ctl"><span class="prev"></span><span class="pp"><i></i><i></i></span><span class="next"></span></div></div>', t0, dur, cls="center lecteur", track=0)
+    js.append(f'tl.fromTo("#{b}", {{width:"42%"}}, {{width:"47%", duration:{dur}, ease:"none"}}, {t0:.3f});')
+
+
+# (nom ou fonction, zoom de départ→arrivée, origine, rotation) ; position du grand mot
+LIGNEES = [
+    ("Lumière", "haut", [("lumiere_0", (1.0, 1.05)), ("lumiere_a", (1.04, 1.09)), ("lumiere_m", (1.0, 1.06)), ("lumiere_b", (1.0, 1.04))]),
+    ("Cartes", "haut", [("carte_0", (1.0, 1.06)), ("carte_a", (1.05, 1.1)), (plan_collage,), (plan_gps,)]),
+    ("Argent", "centre", [("argent_0", (1.25, 1.35)), ("argent_a", (1.0, 1.06)), ("argent_m", (1.05, 1.1)), ("argent_b", (1.1, 1.15))]),
+    ("Musique", "centre", [("musique_0", (1.0, 1.05)), ("musique_a", (1.05, 1.05), "50% 50%", 50), ("musique_m", (1.2, 1.28)), (plan_lecteur,)]),
+    ("Téléphone", "bas", [("telephone_0", (1.0, 1.05)), ("telephone_a", (1.04, 1.1)), ("telephone_m", (1.6, 1.7)), ("telephone_b", (1.1, 1.16))]),
+    ("Ordinateur", "bas", [("ordi_0", (1.0, 1.06)), ("ordi_a", (1.15, 1.22)), ("ordi_m", (1.0, 1.06)), ("ordi_b", (1.1, 1.18))]),
+]
 t, d = 5.0, 14.0 / 6
-for mot, img in lignees:
-    for j, s in enumerate("0amb"):
-        photo(f"{img}_{s}", t + j * d / 4, d / 4, zoom=(1.0 + 0.025 * j, 1.025 + 0.025 * j))
-    grand_mot(mot, t, d)
+for mot, pos, plans in LIGNEES:
+    for j, pl in enumerate(plans):
+        t0, dj = t + j * d / 4, d / 4
+        if callable(pl[0]):
+            pl[0](t0, dj)
+            continue
+        nom, zoom = pl[0], pl[1]
+        origine = pl[2] if len(pl) > 2 else "50% 50%"
+        c = photo(nom, t0, dj, zoom=zoom, origine=origine)
+        if len(pl) > 3:   # le vinyle tourne
+            js.append(f'tl.fromTo("#{c} img", {{rotation:0}}, {{rotation:{pl[3]}, duration:{dj:.3f}, ease:"none"}}, {t0:.3f});')
+    grand_mot(mot, t, d, pos=pos)
     t += d
 
 # =================================================================== 0:19 et ça ?
@@ -408,6 +460,25 @@ body { background: #000; }
 .noir { background: #000; }
 .strip { position: absolute; left: 0; right: 0; top: 660px; height: 30px; background: linear-gradient(90deg, transparent, #fff 30%, #cfe 50%, #fff 70%, transparent);
          filter: blur(6px); }
+.mot-haut { align-items: flex-start; padding-top: 170px; } .mot-bas { align-items: flex-end; padding-bottom: 190px; }
+.gris { background: #E9E9E6; } .lecteur { background: linear-gradient(180deg, #3B2A4A, #141018); }
+.collage, .route { position: absolute; inset: 0; width: 100%; height: 100%; }
+.piece { position: absolute; object-fit: cover; box-shadow: 0 20px 60px rgba(0,0,0,0.7); }
+.phone { position: relative; width: 560px; height: 1180px; border-radius: 76px; border: 16px solid #111; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,0.35); }
+.phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.eta { position: absolute; left: 22px; right: 22px; bottom: 22px; background: #fff; color: #111; border-radius: 30px; padding: 26px 30px; display: flex; flex-direction: column; gap: 6px; }
+.eta b { font-size: 40px; } .eta span { font-size: 24px; color: #666; }
+.player { width: 760px; display: flex; flex-direction: column; color: #fff; }
+.cover { width: 760px; height: 760px; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 90px rgba(0,0,0,0.6); }
+.cover img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); }
+.ttl { margin-top: 44px; display: flex; flex-direction: column; gap: 8px; } .ttl b { font-size: 40px; } .ttl span { font-size: 26px; color: rgba(255,255,255,0.6); }
+.prog { margin-top: 34px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.25); } .prog i { display: block; height: 100%; border-radius: 4px; background: #fff; }
+.tm { display: flex; justify-content: space-between; margin-top: 12px; font-size: 20px; color: rgba(255,255,255,0.6); }
+.ctl { margin-top: 30px; display: flex; align-items: center; justify-content: center; gap: 90px; }
+.prev, .next { width: 0; height: 0; border-top: 22px solid transparent; border-bottom: 22px solid transparent; }
+.prev { border-right: 34px solid #fff; } .next { border-left: 34px solid #fff; }
+.pp { width: 130px; height: 130px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; gap: 16px; }
+.pp i { display: block; width: 14px; height: 46px; background: #141018; border-radius: 3px; }
 .big { font-size: 190px; font-weight: 600; letter-spacing: -0.05em; color: #fff; text-shadow: 0 6px 60px rgba(0,0,0,0.55); }
 .cap { display: flex; align-items: flex-end; justify-content: center; padding: 0 80px 110px; pointer-events: none;
        background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0) 28%); }
