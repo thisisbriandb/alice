@@ -1,0 +1,10 @@
+{
+  "name": "alice-evolution",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.32 preview",
+    "check": "npx --yes hyperframes@0.10.32 check",
+    "render": "npx --yes hyperframes@0.10.32 render"
+  }
+}
