@@ -12,7 +12,11 @@ const APP = "http://localhost:3100";
 const W = 1536, H = 864, DSF = 2.5;
 const BOXES = fs.existsSync(path.join(OUT, "boxes.json")) ? JSON.parse(fs.readFileSync(path.join(OUT, "boxes.json"))) : {};
 let T0 = 0;
-async function mark(page, key, loc) { const b = await loc.first().boundingBox().catch(() => null); if (b) BOXES[key] = { ...b, t: (Date.now() - T0) / 1000 }; }
+async function mark(page, key, loc, minW = 0) {
+  const b = await loc.first().evaluate((e, minW) => { let n = e; while (n.parentElement && n.getBoundingClientRect().width < minW) n = n.parentElement;
+    const r = n.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; }, minW, { timeout: 800 }).catch(() => null);
+  if (b) BOXES[key] = { ...b, t: (Date.now() - T0) / 1000 }; else console.log("mesure manquée", key);
+}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const INIT = () => {
@@ -88,7 +92,7 @@ const SCENES = {
     await sleep(900);
     await input.click();
     await input.pressSequentially("Trouve-moi une alternance en marketing à Lyon", { delay: 45 });
-    await mark(page, "chat_input", input.locator("xpath=ancestor::div[contains(@class,'rounded')][1]"));
+    await mark(page, "chat_input", input, 600);
     await sleep(400);
     await input.press("Enter");
     await page.getByText("Je passe les offres en revue…").waitFor();
@@ -110,7 +114,7 @@ const SCENES = {
     await valider.waitFor();
     await sleep(500);
     const start = Date.now(); T0 = start;
-    await mark(page, "cv_match", page.getByText("MATCH", { exact: true }));
+    await mark(page, "cv_match", page.getByText(/^92\s?%$/).last());
     await mark(page, "cv_titre", page.getByRole("heading", { name: /Chargée de marketing digital/ }));
     await sleep(1800);
     await page.locator(".scroll-discreet").filter({ hasText: "Tes missions" }).last().evaluate((el) => el.scrollBy({ top: 260, behavior: "smooth" }));
@@ -123,7 +127,7 @@ const SCENES = {
     await go.waitFor();
     await sleep(600);
     await mark(page, "vasy", go);
-    await mark(page, "modale", page.getByRole("dialog"));
+    await mark(page, "modale", page.getByText(/Je postule chez Atelier Nord/).last(), 400);
     await sleep(800);
     await go.click();
     await page.getByText("Candidature envoyée à Atelier Nord.").first().waitFor({ timeout: 15000 });
