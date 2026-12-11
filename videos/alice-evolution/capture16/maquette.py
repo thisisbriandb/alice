@@ -14,11 +14,11 @@ BOX["form_alice"] = json.loads((R / "ext/box.json").read_text())
 K = 2.5   # px CSS -> px de la capture 4K
 
 
-def zone(*cles, pad=14):
+def zone(*cles, pad=14, bas=0, haut=0):
     """Rectangle 4K qui englobe les éléments mesurés pendant la capture."""
     bs = [BOX[c] for c in cles]
     x0 = min(b["x"] for b in bs) - pad; y0 = min(b["y"] for b in bs) - pad
-    x1 = max(b["x"] + b["width"] for b in bs) + pad; y1 = max(b["y"] + b["height"] for b in bs) + pad
+    x1 = max(b["x"] + b["width"] for b in bs) + pad; y1 = max(b["y"] + b["height"] for b in bs) + pad + bas
     return tuple(round(v * K) for v in (x0, y0, x1, y1))
 
 
@@ -28,11 +28,11 @@ PLANS = {
                   "Elle cherche les offres faites pour toi, et prépare tout."),
     "2_reponse": ("chat", BOX["chat_offre1"]["t"] + 0.6, [("Offres passées en revue", "214", 60, 230), ("Retenues pour toi", "4", 1580, 560)],
                   [(zone("chat_offre1"), 980, 250, 720)], "Elle cherche les offres faites pour toi, et prépare tout."),
-    "3_offre": ("canvas", 0.4, [], [(zone("cv_titre", "cv_match", pad=24), 900, 120, 900)], "L'offre, trouvée."),
+    "3_offre": ("canvas", 0.4, [], [(zone("cv_titre", "cv_match", pad=22, bas=150), 900, 120, 900)], "L'offre, trouvée."),
     "4_cv": ("canvas", BOX["cv_pdf"]["t"], [], [(zone("cv_valider", "cv_pdf", "cv_lettre", pad=20), 860, 600, 960)], "Le CV, adapté."),
     "5_formulaire": ("extension", 6.5, [], [(zone("form_alice", pad=4), 1430, 380, 440)], "Le formulaire, rempli."),
     "6_accord": ("canvas", BOX["vasy"]["t"] + 0.3, [], [(zone("modale", pad=0), 560, 200, 800)], "Rien ne part sans ton accord."),
-    "7_envoye": ("canvas", BOX["envoye"]["t"] + 2.5, [], [(zone("envoye", pad=60), 1020, 300, 720)], ""),
+    "7_envoye": ("canvas", BOX["envoye"]["t"] + 2.5, [], [(zone("envoye", pad=40, haut=60), 1020, 300, 720)], ""),
 }
 
 CSS = """
