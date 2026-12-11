@@ -12,7 +12,7 @@ Les mots apparaissent au moment où la voix les dit (table de placer_voix.py).
 Usage : python3 build.py
 """
 from pathlib import Path
-import ast, html, random, re
+import ast, html, json, math, random, re
 
 ROOT = Path(__file__).parent
 W, H = 1080, 1350
@@ -80,22 +80,53 @@ def balayage_entree(sel, t, dx=180):
     js.append(f'tl.fromTo("#{sel}", {{x:{dx}, filter:"blur(22px)"}}, {{x:0, filter:"blur(0px)", duration:0.26, ease:"power3.out"}}, {t:.3f});')
 
 
-def legende(texte, start, dur, pos="bas", taille=44, track=5, sombre=False):
-    """Texte de la voix, mot par mot, calé sur la voix.
-    pos : bas (légende), haut, ou centre (sur noir : les mots tombent sec, sans fondu, comme chez Sol)."""
+MESURES = json.loads((ROOT / "mesures.json").read_text()) if (ROOT / "mesures.json").exists() else {}
+
+
+def _bords(cle, n_mots, taille, mots):
+    """Bord gauche/droit de chaque mot dans sa ligne, mesurés dans Chromium par mesure.cjs (sinon estimés)."""
+    m = MESURES.get(cle)
+    if m and len(m) == n_mots:
+        return m
+    out, x = [], 0.0
+    for w in mots:
+        out.append([x, x + len(w) * taille * 0.5]); x = out[-1][1] + taille * 0.28
+    return out
+
+
+def legende(texte, start, dur, pos="bas", taille=44, track=5, sombre=False, sortie=True, surgit=False):
+    """Texte de la voix.
+    centre : mot par mot au rythme de la voix ; chaque mot arrive en fondu-flou et la ligne GLISSE pour rester centrée
+             (comme chez Sol) ; à la fin, les mots s'effacent un à un depuis la gauche. surgit : la ligne arrive grande
+             et se pose (la caméra qui recule depuis la Terre continue dans le texte).
+    bas / haut : la phrase entière glisse en place (les légendes de Sol arrivent d'un bloc)."""
     mots = texte.split(" ")
-    ids = [uid("w") for _ in mots]
-    spans = "".join(f'<span class="w" id="{w}">{html.escape(m)}</span> ' for w, m in zip(ids, mots))
-    base = {"bas": "cap", "haut": "cap top", "centre": "mid"}[pos]
-    inner = "mid" if pos == "centre" else "cap"
-    cls = base + (" dark" if sombre else "")
-    clip(f'<div class="{inner}-in" style="font-size:{taille}px">{spans}</div>', start, dur, cls=cls, track=track)
-    for w, t in zip(ids, temps_mots(texte, start, dur)):
-        if pos == "centre":
-            js.append(f'tl.fromTo("#{w}", {{display:"none", opacity:0}}, {{display:"inline-block", opacity:1, duration:0.03}}, {t:.3f});')
-        else:
-            js.append(f'tl.fromTo("#{w}", {{display:"none", opacity:0, y:8}}, {{display:"inline-block", opacity:1, y:0, duration:0.14, ease:"power2.out"}}, {t:.3f});')
-    return ids
+    if pos == "centre":
+        ids, li, cle = [uid("w") for _ in mots], uid("ln"), f"{texte}|{taille}"
+        spans = " ".join(f'<span class="w" id="{w}">{html.escape(m)}</span>' for w, m in zip(ids, mots))
+        clip(f'<div class="glide" id="{li}" data-mesure="{html.escape(cle)}" style="font-size:{taille}px">{spans}</div>', start, dur, cls="mid2", track=track)
+        b, ts = _bords(cle, len(mots), taille, mots), temps_mots(texte, start, dur)
+        for k, (w, t) in enumerate(zip(ids, ts)):
+            x = (W - b[k][1]) / 2
+            if k == 0:
+                js.append(f'tl.set("#{li}", {{x:{x:.1f}}}, {start:.3f});')
+            else:
+                js.append(f'tl.to("#{li}", {{x:{x:.1f}, duration:0.32, ease:"power3.out"}}, {t:.3f});')
+            js.append(f'tl.fromTo("#{w}", {{opacity:0, filter:"blur(10px)"}}, {{opacity:1, filter:"blur(0px)", duration:0.22, ease:"power2.out"}}, {t:.3f});')
+        if surgit:
+            js.append(f'tl.fromTo("#{li}", {{scale:1.5, transformOrigin:"{b[0][1] / 2:.0f}px 50%"}}, {{scale:1, duration:0.55, ease:"expo.out"}}, {ts[0]:.3f});')
+        if sortie:
+            pas = min(0.05, 0.25 / len(ids))
+            for k, w in enumerate(ids):
+                js.append(f'tl.to("#{w}", {{opacity:0, filter:"blur(6px)", duration:0.1}}, {start + dur - 0.3 + k * pas:.3f});')
+        return ids
+    base = {"bas": "cap", "haut": "cap top"}[pos]
+    i = uid("cp")
+    clip(f'<div class="cap-in" id="{i}" style="font-size:{taille}px">{html.escape(texte)}</div>', start, dur, cls=base + (" dark" if sombre else ""), track=track)
+    js.append(f'tl.fromTo("#{i}", {{opacity:0, y:18, filter:"blur(8px)"}}, {{opacity:1, y:0, filter:"blur(0px)", duration:0.4, ease:"power3.out"}}, {start:.3f});')
+    if sortie and dur > 0.9:
+        js.append(f'tl.to("#{i}", {{opacity:0, y:-10, filter:"blur(6px)", duration:0.22, ease:"power2.in"}}, {start + dur - 0.22:.3f});')
+    return [i]
 
 
 def deforme(ids, t, seed=3):
@@ -149,16 +180,21 @@ def ecran(video, start, dur, rate=1.0, track=2, masque=False, entree="bas", sort
 
 
 # =================================================================== 0:00 le hook
-# 0,2 s de trait lumineux, puis 4 flashs (feu, cellule, Terre, doigt) : l'évolution en une seconde, avant le moindre mot.
-clip('<div class="strip" id="strip"></div>', 0.0, 0.18, track=1)
-js.append('tl.fromTo("#strip", {scaleX:0.05, opacity:0}, {scaleX:1, opacity:1, duration:0.14, ease:"expo.out"}, 0.0);')
-flashs = [("hook_braise", 0.18), ("hook_cellule", 0.38), ("hook_terre", 0.58), ("hook_main", 0.80)]
-for k, (img, t) in enumerate(flashs):
-    fin = flashs[k + 1][1] if k + 1 < len(flashs) else 1.0
-    photo(img, t, fin - t, zoom=(1.22, 1.0), ease="power2.out")
+# Trait lumineux, puis l'évolution de l'homme en 3 flashs (mains peintes dans une grotte, crânes, la marche),
+# puis la Terre qui s'éloigne : la caméra recule… et le premier mot sort de ce recul, grand, puis se pose.
+clip('<div class="strip" id="strip"></div>', 0.0, 0.15, track=1)
+js.append('tl.fromTo("#strip", {scaleX:0.05, opacity:0}, {scaleX:1, opacity:1, duration:0.12, ease:"expo.out"}, 0.0);')
+flashs = [("hook_mains", "hook_braise", 0.15), ("hook_cranes", "lumiere_0", 0.35), ("hook_marche", "hook_main", 0.55)]
+for voulu, repli, t in flashs:   # gen_hook.py produit les images voulues ; en attendant, on prend une image déjà là
+    img = voulu if (ROOT / f"assets/jpg/{voulu}.jpg").exists() else repli
+    photo(img, t, 0.2, zoom=(1.2, 1.02), ease="power2.out")
+tid_ = uid("terre")
+clip(f'<img id="{tid_}" class="ph terre" src="assets/jpg/hook_terre.jpg">', 0.75, 0.36, cls="noir", track=0)
+js.append(f'tl.fromTo("#{tid_}", {{scale:1.8}}, {{scale:0.26, duration:0.24, ease:"expo.out"}}, 0.75);')
+js.append(f'tl.to("#{tid_}", {{scale:0.2, opacity:0, duration:0.1, ease:"power2.in"}}, 1.0);')
 
-legende("Tout ce qu'on fabrique évolue.", 1.0, 1.95, pos="centre", taille=56)
-mots_choix = legende("Ce n'est pas un choix.", 3.0, 2.0, pos="centre", taille=56)
+legende("Tout ce qu'on fabrique évolue.", 1.0, 1.95, pos="centre", taille=56, surgit=True)
+mots_choix = legende("Ce n'est pas un choix.", 3.0, 2.0, pos="centre", taille=56, sortie=False)
 deforme(mots_choix, 4.76)
 
 # =================================================================== 0:05 la lignée
@@ -247,17 +283,40 @@ for inner, x, y, w, rot, t0, (dx, dy) in COLLAGE:
     js.append(f'tl.fromTo("#{i}", {{x:{dx}, y:{dy}, rotation:{rot * 3}, opacity:0}}, {{x:0, y:0, rotation:{rot}, opacity:1, duration:0.45, ease:"expo.out"}}, {t0});')
     js.append(f'tl.to("#{i}", {{y:"-=14", duration:{24.0 - t0 - 0.45:.2f}, ease:"none"}}, {t0 + 0.45:.2f});')
 
-# =================================================================== 0:24 ce qu'elle a appris — interfaces inclinées
-mid_ = uid("mail")
-ui(f'<div class="card" id="{mid_}"><div class="ftitle">Nouveau message</div><div class="lab">À</div><div class="field">recrutement@agence-lumen.fr</div>'
-   f'<div class="lab">Objet</div><div class="field">Candidature — Assistant(e) marketing</div><div class="chips"><span>CV.pdf</span><span>Lettre.pdf</span></div>'
-   f'<div class="btn" id="{mid_}b">Envoyer</div><div class="toast" id="{mid_}t">✓ Envoyé · Lyon → Paris en 0,4 s</div>'
-   f'<svg class="cur" id="{mid_}c" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div>',
-   24.0, 2.3, fond="ui-grey")
-incline(mid_, 24.0, 2.3, de=(18, 14), a=(9, 6))
-js.append(f'tl.fromTo("#{mid_}c", {{x:-420, y:-300}}, {{x:0, y:0, duration:0.6, ease:"power2.inOut"}}, 24.3);')
-js.append(f'tl.fromTo("#{mid_}b", {{scale:1}}, {{scale:0.94, duration:0.08, yoyo:true, repeat:1}}, 24.92);')
-js.append(f'tl.fromTo("#{mid_}t", {{opacity:0, y:20}}, {{opacity:1, y:0, duration:0.3}}, 25.1);')
+# =================================================================== 0:24 ce qu'elle a appris — on montre ce que dit la voix
+# On suit UNE candidature, celle de Camille, à travers chaque étape de son histoire.
+FRANCE = [(51.09, 2.55), (50.95, 1.85), (50.13, 1.55), (49.75, 0.25), (49.45, 0.1), (49.3, -0.35), (49.35, -1.15), (49.7, -1.3), (49.65, -1.95), (49.2, -1.6), (48.65, -1.55), (48.65, -2.3), (48.85, -3.1), (48.7, -3.9), (48.6, -4.7), (48.35, -4.75), (48.05, -4.5), (47.8, -4.2), (47.7, -3.4), (47.45, -2.6), (47.25, -2.2), (46.85, -2.15), (46.45, -1.75), (46.15, -1.2), (45.7, -1.25), (45.1, -1.15), (44.4, -1.25), (43.6, -1.45), (43.35, -1.78), (43.05, -1.4), (42.85, -0.6), (42.7, 0.4), (42.6, 1.4), (42.45, 2.1), (42.43, 3.15), (42.95, 3.05), (43.3, 3.45), (43.55, 4.15), (43.35, 4.85), (43.32, 5.35), (43.1, 5.95), (43.2, 6.6), (43.45, 6.9), (43.7, 7.3), (43.78, 7.5), (44.15, 7.65), (44.45, 6.9), (44.85, 6.95), (45.15, 7.05), (45.45, 6.95), (45.9, 6.85), (46.15, 6.75), (46.4, 6.15), (46.6, 6.05), (47.05, 6.7), (47.45, 7.05), (47.55, 7.55), (48.1, 7.6), (48.6, 7.8), (48.95, 8.2), (49.05, 7.45), (49.2, 6.75), (49.45, 6.35), (49.55, 5.8), (49.8, 5.1), (50.1, 4.85), (50.0, 4.15), (50.3, 3.7), (50.75, 3.15), (50.8, 2.6), (51.09, 2.55)]
+
+
+def proj(lat, lon):
+    return 150 + (lon + 4.9) * 0.69 * 92, 160 + (51.2 - lat) * 92
+
+
+# « traverser le pays en un clic » : la France, un clic à Lyon, la candidature file à Paris en 0,4 s
+pts = " ".join(f"{x:.0f},{y:.0f}" for x, y in (proj(a, o) for a, o in FRANCE))
+(lx, ly), (px, py) = proj(45.76, 4.84), proj(48.86, 2.35)
+mx, my = (lx + px) / 2 - 160, (ly + py) / 2 - 40
+fr, arc, env, lyo, par, rec = uid("fr"), uid("arc"), uid("env"), uid("ly"), uid("pa"), uid("rc")
+clip(f"""<svg class="carte" viewBox="0 0 1080 1350"><polygon id="{fr}" points="{pts}" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.55)" stroke-width="3" pathLength="1"/>
+<path id="{arc}" d="M{lx:.0f},{ly:.0f} Q{mx:.0f},{my:.0f} {px:.0f},{py:.0f}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" pathLength="1"/>
+<g id="{lyo}"><circle cx="{lx:.0f}" cy="{ly:.0f}" r="13" fill="#fff"/><text x="{lx + 26:.0f}" y="{ly + 12:.0f}" class="ville">Lyon</text></g>
+<g id="{par}"><circle cx="{px:.0f}" cy="{py:.0f}" r="13" fill="#fff"/><text x="{px + 26:.0f}" y="{py + 12:.0f}" class="ville">Paris</text></g></svg>
+<div class="pill" id="{fr}b" style="left:{lx - 110:.0f}px;top:{ly + 50:.0f}px">Envoyer</div>
+<svg class="cur" id="{fr}c" style="left:{lx - 10:.0f}px;top:{ly + 80:.0f}px" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#fff" stroke="#111" stroke-width="1.5"/></svg>
+<div class="envw" id="{env}" style="left:{lx - 34:.0f}px;top:{ly - 24:.0f}px"><div class="envl" id="{env}i"></div></div>
+<div class="recu" id="{rec}" style="left:{px - 150:.0f}px;top:{py - 110:.0f}px">✓ Reçue · 0,4 s</div>""", 24.0, 2.3, cls="carteFr", track=1)
+js.append(f'tl.fromTo("#{fr}", {{strokeDasharray:1, strokeDashoffset:1}}, {{strokeDashoffset:0, duration:0.6, ease:"power2.inOut"}}, 24.0);')
+js.append(f'tl.fromTo(["#{lyo}", "#{par}"], {{opacity:0}}, {{opacity:1, duration:0.2, stagger:0.1}}, 24.35);')
+js.append(f'tl.fromTo("#{fr}b", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:0.25}}, 24.5);')
+js.append(f'tl.fromTo("#{fr}c", {{x:260, y:220, opacity:0}}, {{x:0, y:0, opacity:1, duration:0.45, ease:"power2.out"}}, 24.5);')
+js.append(f'tl.to("#{fr}b", {{scale:0.92, duration:0.07, yoyo:true, repeat:1}}, 24.98);')
+js.append(f'tl.to(["#{fr}b", "#{fr}c"], {{opacity:0, duration:0.15}}, 25.15);')
+js.append(f'tl.fromTo("#{arc}", {{strokeDasharray:1, strokeDashoffset:1}}, {{strokeDashoffset:0, duration:0.4, ease:"power2.inOut"}}, 25.05);')
+js.append(f'tl.fromTo("#{env}", {{opacity:0}}, {{opacity:1, duration:0.05}}, 25.05);')
+js.append(f'tl.to("#{env}", {{x:{px - lx:.0f}, y:{py - ly:.0f}, duration:0.4, ease:"power2.inOut"}}, 25.05);')
+js.append(f'tl.fromTo("#{env}i", {{y:0}}, {{y:-90, duration:0.2, ease:"power1.out", yoyo:true, repeat:1}}, 25.05);')
+js.append(f'tl.to("#{env}", {{opacity:0, scale:0.5, duration:0.1}}, 25.45);')
+js.append(f'tl.fromTo("#{rec}", {{opacity:0, y:16, scale:0.9}}, {{opacity:1, y:0, scale:1, duration:0.3, ease:"back.out(2)"}}, 25.45);')
 legende("Elle a appris à traverser le pays en un clic.", 24.0, 2.3)
 
 # « à entrer dans des formulaires » : 4 formulaires en 2 s, le même champ surligné à chaque fois (la répétition = l'ennui).
@@ -276,27 +335,51 @@ for k, (boite, poste) in enumerate([("Agence Lumen", "Assistant(e) marketing"), 
     js.append(f'tl.fromTo("#{tid}", {{clipPath:"inset(0 100% 0 0)"}}, {{clipPath:"inset(0 35% 0 0)", duration:0.45, ease:"none"}}, {t0 + 0.05:.3f});')
 legende("À entrer dans des formulaires,", 26.3, 2.1)
 
-pid = uid("pdf")
-ui(f'<div class="pdf" id="{pid}"><div class="pdfdoc"><img src="assets/cv-camille.png"></div><div class="pdfname">CV_Camille_final_v3_DEF.pdf</div></div>', 28.4, 2.2, fond="ui-dark")
-js.append(f'tl.fromTo("#{pid}", {{scale:1.35, opacity:0, rotationY:-24, transformPerspective:1800}}, {{scale:0.92, opacity:1, rotationY:-6, duration:2.2, ease:"power2.out"}}, 28.4);')
+# « à tenir dans un PDF » : toute une vie (études, stage, job, bénévolat, langues, passion) aspirée dans une page A4
+pdf, vie = uid("pdf"), [("3 ans de licence", "info-com · Lyon 2"), ("Stage · 6 mois", "PME de cosmétiques"), ("Serveuse le week-end", "2 ans"),
+                        ("Bénévole", "aide aux devoirs"), ("Erasmus", "Madrid · espagnol B2"), ("Capitaine", "équipe de handball")]
+POS = [(60, 170, -6), (640, 140, 5), (30, 560, 4), (700, 540, -4), (80, 930, -3), (660, 940, 6)]
+items = "".join(f'<div class="vie" id="{pdf}v{k}" style="left:{x}px;top:{y}px;transform:rotate({a}deg)"><b>{t}</b><span>{st}</span></div>'
+                for k, ((t, st), (x, y, a)) in enumerate(zip(vie, POS)))
+clip(f'<div class="a4" id="{pdf}p"><img src="assets/cv-camille.png"></div>{items}<div class="pdfname2" id="{pdf}n">CV.pdf · 1 page</div>', 28.4, 2.2, cls="ui-dark", track=1)
+js.append(f'tl.fromTo("#{pdf}p", {{opacity:0, scale:0.8}}, {{opacity:1, scale:1, duration:0.35, ease:"expo.out"}}, 28.4);')
+for k, (x, y, a) in enumerate(POS):
+    t0 = 28.45 + k * 0.08
+    js.append(f'tl.fromTo("#{pdf}v{k}", {{opacity:0, scale:0.6}}, {{opacity:1, scale:1, duration:0.3, ease:"back.out(1.8)"}}, {t0:.2f});')
+    js.append(f'tl.to("#{pdf}v{k}", {{x:{540 - x - 150}, y:{675 - y - 45}, scale:0.08, opacity:0, duration:0.45, ease:"power3.in"}}, {29.25 + k * 0.07:.2f});')
+js.append(f'tl.to("#{pdf}p", {{scale:1.06, duration:0.1, yoyo:true, repeat:3}}, 29.6);')
+js.append(f'tl.to("#{pdf}p", {{scale:0.42, duration:0.35, ease:"power3.inOut"}}, 30.0);')
+js.append(f'tl.fromTo("#{pdf}n", {{opacity:0, y:20}}, {{opacity:1, y:0, duration:0.25}}, 30.2);')
 legende("à tenir dans un PDF,", 28.4, 2.2)
 
-rows = "".join(f'<div class="row"><span>Candidat·e {k}</span><span class="bar"><i style="width:{s}%"></i></span><span>{s} %</span></div>'
-               for k, s in [(1281, 88), (1282, 76), (1283, 63)])
-aid = uid("ats")
-ui(f'<div class="card ats" id="{aid}"><div class="ftitle">Tri automatique · 1 284 candidatures</div>{rows}'
-   f'<div class="row rej"><span>Camille M.</span><span class="bar"><i style="width:41%"></i></span><span>{surligne("Rejeté automatiquement", 31.5, "rouge")}</span></div></div>', 30.6, 2.2, fond="ui-grey")
-incline(aid, 30.6, 2.2, de=(22, -16), a=(12, -8))
+# « à se faire trier par des logiciels » : les CV défilent sous un scanner, un score, les rouges tombent — dont celui de Camille
+tri, V, X_SCAN = uid("tri"), 520, 540
+cartes, CARTES = [], [(814, 47), (624, 91), (434, 88), (244, 52), (54, 76), (-136, 41), (-326, 63), (-516, 38), (-706, 82)]
+for k, (x0, sc) in enumerate(CARTES):
+    tc = 30.6 + (X_SCAN - x0) / V           # instant où la carte passe sous le scanner
+    cam = x0 == -136
+    cartes.append(f'<div class="cvc{" cam" if cam else ""}" id="{tri}c{k}" style="left:{x0 - 85}px"><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i>'
+                  f'{"<em>Camille M.</em>" if cam else ""}<div class="score{" ko" if sc < 60 else ""}" id="{tri}s{k}">{sc} %</div></div>')
+    js.append(f'tl.fromTo("#{tri}s{k}", {{opacity:0, scale:0.5}}, {{opacity:1, scale:1, duration:0.15, ease:"back.out(3)"}}, {max(30.6, tc):.3f});')
+    if sc < 60:
+        js.append(f'tl.to("#{tri}c{k}", {{y:520, rotation:{-14 if k % 2 else 12}, opacity:0.0, duration:0.55, ease:"power2.in"}}, {max(30.6, tc + 0.25):.3f});')
+clip(f'<div class="tri-t">Tri automatique · 1 284 candidatures</div><div class="tapis" id="{tri}">{"".join(cartes)}</div><div class="scan"></div>', 30.6, 2.2, cls="ui-dark", track=1)
+js.append(f'tl.fromTo("#{tri}", {{x:0}}, {{x:{V * 2.2:.0f}, duration:2.2, ease:"none"}}, 30.6);')
 legende("à se faire trier par des logiciels,", 30.6, 2.2)
 
-entreprises = ["Agence Lumen", "Groupe Vernet", "Studio Alto", "Maison Ferrand", "Kélia Conseil", "Nordis", "Atelier Brume", "Orféa", "Cap Horizon"]
-mails = "".join(f'<div class="mail" id="m{k}x"><b>{e}</b><span>Suite à votre candidature — Nous avons le regret de vous informer…</span></div>'
-                for k, e in enumerate(entreprises))
-iid = uid("inb")
-ui(f'<div class="card inbox" id="{iid}">{mails}</div>', 32.8, 2.4, fond="ui-grey")
-incline(iid, 32.8, 2.4, de=(20, 14), a=(14, 8))
-for k in range(len(entreprises)):
-    js.append(f'tl.fromTo("#m{k}x", {{opacity:0, x:-30}}, {{opacity:1, x:0, duration:0.2}}, {32.8 + k * 0.12:.3f});')
+# « à se faire refuser sans un mot » : le suivi des candidatures, « Clôturée », et à la place du message… rien
+suivi = [("Agence Lumen", "Assistant(e) marketing", "Envoyée le 3 mars · vue le 5 mars"),
+         ("Groupe Vernet", "Chargé(e) de communication", "Envoyée le 7 mars · vue le 8 mars"),
+         ("Studio Alto", "Assistant(e) communication", "Envoyée le 12 mars")]
+su = uid("su")
+cards = "".join(f'<div class="suivi" id="{su}{k}"><div class="sh"><b>{e}</b><span class="st" id="{su}{k}a">En cours</span><span class="st clos" id="{su}{k}b">Clôturée</span></div>'
+                f'<div class="sp">{p_}</div><div class="sd">{d_}</div><div class="msg">Aucun message.</div></div>' for k, (e, p_, d_) in enumerate(suivi))
+ui(f'<div class="suivis" id="{su}">{cards}</div>', 32.8, 2.4, fond="ui-grey")
+incline(su, 32.8, 2.4, de=(16, -10), a=(9, -5))
+for k in range(3):
+    js.append(f'tl.fromTo("#{su}{k}", {{opacity:0, y:40}}, {{opacity:1, y:0, duration:0.35, ease:"expo.out"}}, {32.85 + k * 0.3:.2f});')
+    js.append(f'tl.to("#{su}{k}a", {{opacity:0, duration:0.08}}, {33.6 + k * 0.35:.2f});')
+    js.append(f'tl.fromTo("#{su}{k}b", {{opacity:0, scale:1.4}}, {{opacity:1, scale:1, duration:0.2}}, {33.6 + k * 0.35:.2f});')
 legende("à se faire refuser sans un mot.", 32.8, 2.4)
 
 # =================================================================== 0:35 la thèse — compteur, puis pluie de CV
@@ -368,17 +451,20 @@ for k in range(3):
 legende("Et c'est encore toi qui recopies. Une par une.", 53.0, 3.6)
 
 # =================================================================== 0:56 la bascule : le point devient un œil
-# Centre du point mesuré une fois dans Chromium (Geist 500, 72 px, centré) par mesure_point.cjs → point.json.
-POINT = (540, 675)
-if (ROOT / "point.json").exists():
-    POINT = tuple(ast.literal_eval((ROOT / "point.json").read_text()))
+# La ligne glisse comme les autres ; bords des mots et du point mesurés par mesure.cjs (clé « jm »).
 OEIL1 = (410, 675)       # centre du premier œil de .eyesbig (svg 520 px centré, cx = 15/60)
 jm = uid("jm")
 tj = temps_mots("Jusqu'à maintenant.", 56.6, 2.4)
-clip(f'<div class="mid-in jm" style="font-size:72px"><span class="w" id="{jm}a">Jusqu\'à</span> <span class="w" id="{jm}b">maintenant</span><span class="dot" id="{jm}d"></span></div>',
-     56.6, 2.5, cls="mid", track=5)
-js.append(f'tl.fromTo("#{jm}a", {{display:"none", opacity:0}}, {{display:"inline-block", opacity:1, duration:0.03}}, {tj[0]:.3f});')
-js.append(f'tl.fromTo(["#{jm}b", "#{jm}d"], {{display:"none", opacity:0}}, {{display:"inline-block", opacity:1, duration:0.03}}, {tj[1]:.3f});')
+bj = MESURES.get("jm") or [[0, 250], [275, 640], [644, 658]]
+yj = MESURES.get("jm_y", 693)
+xa, xf = (W - bj[0][1]) / 2, (W - bj[2][1]) / 2
+POINT = (xf + (bj[2][0] + bj[2][1]) / 2, yj)
+clip(f'<div class="glide" id="{jm}" data-mesure="jm" style="font-size:72px"><span class="w" id="{jm}a">Jusqu\'à</span> <span class="w" id="{jm}b">maintenant</span><span class="dot" id="{jm}d"></span></div>',
+     56.6, 2.5, cls="mid2", track=5)
+js.append(f'tl.set("#{jm}", {{x:{xa:.1f}}}, 56.6);')
+js.append(f'tl.fromTo("#{jm}a", {{opacity:0, filter:"blur(10px)"}}, {{opacity:1, filter:"blur(0px)", duration:0.22}}, {tj[0]:.3f});')
+js.append(f'tl.to("#{jm}", {{x:{xf:.1f}, duration:0.32, ease:"power3.out"}}, {tj[1]:.3f});')
+js.append(f'tl.fromTo(["#{jm}b", "#{jm}d"], {{opacity:0, filter:"blur(10px)"}}, {{opacity:1, filter:"blur(0px)", duration:0.22}}, {tj[1]:.3f});')
 js.append(f'tl.to(["#{jm}a", "#{jm}b"], {{opacity:0, filter:"blur(14px)", y:-10, duration:0.35, ease:"power2.in"}}, 58.25);')
 js.append(f'tl.to("#{jm}d", {{x:{OEIL1[0] - POINT[0]:.1f}, y:{OEIL1[1] - POINT[1]:.1f}, scale:5, backgroundColor:"#2FBF86", duration:0.6, ease:"power3.inOut"}}, 58.3);')
 
@@ -406,21 +492,44 @@ for k in range(5):
 js.append(f'tl.to("#{lid}", {{y:-380, scale:0.55, opacity:0, duration:0.4, ease:"power3.in"}}, 65.6);')
 
 # =================================================================== 1:06 le produit
-# Extraits préparés par prep_ecrans.py : cadre fixe qui ne coupe aucun texte, chaque extrait = une action entière.
-ecran("e_demande", 66.0, 3.1, entree="bas")
-ecran("e_reponse", 69.1, 3.5, entree="droite")
+# Vraies captures d'Alice en plein cadre, serrées sur ce que dit la voix (prep_ecrans.py) ; la caméra bouge dessus
+# (le zoom est porté par la vidéo elle-même), passage d'un plan à l'autre en balayage flou.
+def plan_alice(video, start, dur, cam=(1.0, 1.06), origine="50% 50%", ease="power1.inOut", entree=True, sortie=True):
+    v = uid("v")
+    body.append(f'<video id="{v}" class="fullvid" src="assets/video/{video}.mp4" muted playsinline style="transform-origin:{origine}" '
+                f'data-start="{start:.3f}" data-duration="{dur:.3f}" data-track-index="2"></video>')
+    js.append(f'tl.fromTo("#{v}", {{scale:{cam[0]}}}, {{scale:{cam[1]}, duration:{dur}, ease:"{ease}"}}, {start});')
+    if entree:
+        balayage_entree(v, start, dx=220)
+    if sortie:
+        balayage_sortie(v, start + dur, dx=-220)
+    return v
+
+
+plan_alice("e_demande", 66.0, 3.1, cam=(1.55, 1.0), origine="30% 92%", ease="power2.inOut", entree=False)   # la demande tapée, puis on recule
+plan_alice("e_reponse", 69.1, 3.5, cam=(1.0, 1.32), origine="50% 30%")      # la réponse… on pousse vers la carte à 92 %
 legende("Elle cherche les offres faites pour toi, et prépare tout.", 66.0, 6.6, taille=40, sombre=True)
-ecran("e_offres", 72.6, 2.6, masque=True, entree="droite")
+plan_alice("e_offre", 72.6, 2.6, cam=(1.0, 1.14), origine="90% 8%")          # la fiche de l'offre, vers le 92 % MATCH
 legende("L'offre, trouvée.", 72.6, 2.6, sombre=True)
-ecran("e_cv", 75.2, 3.0, entree="droite")
+plan_alice("e_cv", 75.2, 3.0, cam=(1.0, 1.12), origine="50% 30%")
 legende("Le CV, adapté.", 75.2, 3.0, sombre=True)
-ecran("e_formulaire", 78.2, 3.0, entree="droite")
+plan_alice("e_formulaire", 78.2, 3.0, cam=(1.04, 1.16), origine="35% 45%")   # les champs se remplissent
 legende("Le formulaire, rempli.", 78.2, 3.0, sombre=True)
-ecran("e_accord", 81.2, 3.0, entree="droite")
+plan_alice("e_accord", 81.2, 3.0, cam=(1.0, 1.0))                            # la fenêtre d'accord, fixe : on clique « Vas-y »
+ak = uid("ak")
+clip(f'<div class="glow" id="{ak}g" style="left:744px;top:878px;width:226px;height:88px"></div>'
+     f'<svg class="cur big" id="{ak}c" style="left:880px;top:925px" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>',
+     81.2, 3.0, cls="calque", track=4)
+js.append(f'tl.fromTo("#{ak}g", {{opacity:0, scale:1.3}}, {{opacity:1, scale:1, duration:0.4, ease:"expo.out"}}, 82.6);')
+js.append(f'tl.fromTo("#{ak}c", {{x:200, y:260, opacity:0}}, {{x:0, y:0, opacity:1, duration:0.7, ease:"power2.inOut"}}, 82.8);')
+js.append(f'tl.to("#{ak}c", {{scale:0.85, duration:0.07, yoyo:true, repeat:1}}, 83.6);')
+js.append(f'tl.to("#{ak}g", {{scale:1.15, opacity:0, duration:0.35}}, 83.65);')
 legende("Tout est prêt.", 81.2, 1.4, sombre=True)
-legende("Rien ne part sans ton accord.", 82.6, 3.0, sombre=True)
-ecran("e_envoye", 84.2, 3.0, entree="droite", sortie=False)
-clip('<div class="halo still"></div>', 87.2, 0.8, cls="light", track=2)
+legende("Rien ne part sans ton accord.", 82.6, 1.6, sombre=True)
+plan_alice("e_envoye", 84.2, 3.0, cam=(1.0, 1.12), origine="50% 25%", sortie=False)
+blc = uid("blc")
+clip(f'<div id="{blc}" class="blanc"></div>', 86.6, 1.4, track=6)
+js.append(f'tl.fromTo("#{blc}", {{opacity:0}}, {{opacity:1, duration:0.6}}, 86.6);')
 
 # =================================================================== 1:28 le musée
 photo("musee_large", 88.0, 2.3, zoom=(1.0, 1.12))
@@ -437,13 +546,17 @@ clip(f'<div id="{blanc}" class="blanc"></div>', 101.4, 1.6, track=7)
 js.append(f'tl.fromTo("#{blanc}", {{opacity:0}}, {{opacity:1, duration:1.5, ease:"power2.in"}}, 101.4);')
 legende("La recherche commence aujourd'hui.", 96.5, 4.9)
 
-# =================================================================== 1:43 carton : les yeux d'abord, puis l'adresse, puis un clin d'œil
+# =================================================================== 1:43 carton
+# Les yeux arrivent grands au centre, se posent et montent ; l'adresse sort de dessous ; une lueur verte respire ; clin d'œil.
 fid3 = uid("fin")
-clip(f'<div class="fin"><div class="eyes small" id="{fid3}e">{EYES.replace("e1", "e1b").replace("e2", "e2b")}</div>'
-     f'<div class="url" id="{fid3}u">alice-agent.fr</div><div class="sub" id="{fid3}s">Gratuit pour commencer</div></div>', 103.0, 5.0, cls="center light", track=3)
-js.append(f'tl.fromTo("#{fid3}e", {{scale:0.5, opacity:0}}, {{scale:1, opacity:1, duration:0.5, ease:"back.out(1.8)"}}, 103.0);')
-js.append(f'tl.fromTo("#{fid3}u", {{opacity:0, y:-60}}, {{opacity:1, y:0, duration:0.5, ease:"expo.out"}}, 103.4);')
-js.append(f'tl.fromTo("#{fid3}s", {{opacity:0, y:-30}}, {{opacity:1, y:0, duration:0.5, ease:"expo.out"}}, 105.3);')
+clip(f'<div class="lueur" id="{fid3}l"></div><div class="fin"><div class="eyes fin-eyes" id="{fid3}e">{EYES.replace("e1", "e1b").replace("e2", "e2b")}</div>'
+     f'<div class="masque"><div class="url" id="{fid3}u">alice-agent.fr</div></div><div class="masque"><div class="sub" id="{fid3}s">Gratuit pour commencer</div></div></div>',
+     103.0, 5.0, cls="center light", track=3)
+js.append(f'tl.fromTo("#{fid3}e", {{scale:1.9, y:150, opacity:0}}, {{scale:1.9, y:150, opacity:1, duration:0.3}}, 103.0);')
+js.append(f'tl.to("#{fid3}e", {{scale:1, y:0, duration:0.7, ease:"expo.inOut"}}, 103.3);')
+js.append(f'tl.fromTo("#{fid3}u", {{yPercent:115}}, {{yPercent:0, duration:0.6, ease:"expo.out"}}, 103.75);')
+js.append(f'tl.fromTo("#{fid3}s", {{yPercent:115}}, {{yPercent:0, duration:0.6, ease:"expo.out"}}, 105.3);')
+js.append(f'tl.fromTo("#{fid3}l", {{opacity:0, scale:0.8}}, {{opacity:0.55, scale:1.1, duration:2.2, ease:"sine.inOut", yoyo:true, repeat:1}}, 103.3);')
 js.append(f'tl.to("#{fid3}e svg", {{scaleY:0.12, duration:0.08, yoyo:true, repeat:1, ease:"power1.inOut"}}, 106.4);')
 
 FONTS = "".join(f'@font-face {{ font-family: "Geist"; src: url("assets/fonts/Geist-{n}.woff2") format("woff2"); font-weight: {w}; }}\n'
@@ -479,6 +592,49 @@ body { background: #000; }
 .prev { border-right: 34px solid #fff; } .next { border-left: 34px solid #fff; }
 .pp { width: 130px; height: 130px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; gap: 16px; }
 .pp i { display: block; width: 14px; height: 46px; background: #141018; border-radius: 3px; }
+.mid2 { display: flex; align-items: center; justify-content: flex-start; }
+.glide { white-space: nowrap; font-weight: 500; letter-spacing: -0.03em; line-height: 1.25; text-shadow: 0 2px 16px rgba(0,0,0,0.6); }
+.terre { -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 72%); mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 72%); }
+.carteFr { background: radial-gradient(ellipse at 50% 40%, #1a2230, #07090d 75%); }
+.carte { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ville { fill: #fff; font: 600 34px Geist, sans-serif; }
+.pill { position: absolute; width: 220px; padding: 16px 0; text-align: center; background: #fff; color: #111; border-radius: 40px; font-weight: 600; font-size: 28px; }
+.envw { position: absolute; } .envl { width: 68px; height: 48px; background: #fff; border-radius: 6px; box-shadow: 0 0 40px rgba(255,255,255,0.7);
+        background-image: linear-gradient(155deg, transparent 47%, #c9ced6 49%, transparent 52%), linear-gradient(25deg, transparent 47%, #c9ced6 49%, transparent 52%); }
+.recu { position: absolute; width: 300px; text-align: center; padding: 14px 0; background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.5);
+        border-radius: 30px; color: #fff; font-weight: 600; font-size: 28px; }
+.a4 { position: absolute; left: 390px; top: 430px; width: 300px; height: 424px; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 30px 90px rgba(0,0,0,0.6); }
+.a4 img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.vie { position: absolute; width: 300px; padding: 18px 22px; border-radius: 18px; background: #fff; color: #1b1b1b; display: flex; flex-direction: column; gap: 4px;
+       box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+.vie b { font-size: 28px; } .vie span { font-size: 22px; color: #666; }
+.pdfname2 { position: absolute; left: 0; right: 0; top: 1080px; text-align: center; font-size: 34px; font-weight: 600; color: #ddd; }
+.tri-t { position: absolute; left: 0; right: 0; top: 190px; text-align: center; font-size: 34px; font-weight: 600; color: #ddd; }
+.tapis { position: absolute; left: 0; top: 520px; width: 100%; height: 300px; }
+.cvc { position: absolute; top: 0; width: 170px; height: 230px; background: #fff; border-radius: 8px; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px;
+       box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
+.cvc i { display: block; height: 10px; border-radius: 5px; background: #d5d9df; } .cvc i.s { width: 60%; }
+.cvc.cam { outline: 4px solid #fff; outline-offset: 6px; } .cvc em { font-style: normal; font-weight: 600; color: #111; font-size: 22px; margin-top: 6px; }
+.score { position: absolute; left: 0; right: 0; top: -64px; text-align: center; font-weight: 700; font-size: 34px; color: #fff; opacity: 0; }
+.score.ko { color: #FF6B6B; }
+.scan { position: absolute; left: 536px; top: 440px; width: 8px; height: 420px; background: #fff; border-radius: 4px; box-shadow: 0 0 30px 8px rgba(170,200,255,0.7); }
+.suivis { display: flex; flex-direction: column; gap: 26px; width: 900px; }
+.suivi { background: #fff; color: #1b1b1b; border-radius: 24px; padding: 30px 34px; box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
+.sh { display: flex; align-items: center; gap: 16px; position: relative; } .sh b { font-size: 30px; flex: 1; }
+.st { padding: 8px 18px; border-radius: 20px; background: #EEF1F5; color: #555; font-size: 22px; font-weight: 600; }
+.st.clos { position: absolute; right: 0; background: #F3E4E4; color: #A33; opacity: 0; }
+.sp { font-size: 24px; color: #444; margin-top: 6px; } .sd { font-size: 20px; color: #888; margin-top: 4px; }
+.msg { margin-top: 18px; padding: 18px 20px; border-radius: 12px; border: 1.5px dashed #d6d6d6; color: #aaa; font-style: italic; font-size: 24px; }
+.fullvid { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; object-fit: cover; z-index: 1; }
+.calque { z-index: 3; }
+.glow { position: absolute; border-radius: 30px; box-shadow: 0 0 0 5px #2FBF86, 0 0 50px 14px rgba(47,191,134,0.65); }
+.cur.big { width: 64px; height: 64px; right: auto; bottom: auto; }
+.lueur { position: absolute; left: 190px; top: 175px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(47,191,134,0.35), rgba(47,191,134,0) 65%); }
+.fin-eyes { position: relative; }
+.masque { overflow: hidden; }
+.masque:nth-of-type(2) { margin-top: 40px; }
+.masque:nth-of-type(3) { margin-top: 18px; }
+.masque .url, .masque .sub { margin-top: 0; }
 .big { font-size: 190px; font-weight: 600; letter-spacing: -0.05em; color: #fff; text-shadow: 0 6px 60px rgba(0,0,0,0.55); }
 .cap { display: flex; align-items: flex-end; justify-content: center; padding: 0 80px 110px; pointer-events: none;
        background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0) 28%); }
@@ -487,7 +643,7 @@ body { background: #000; }
 .mid { display: flex; align-items: center; justify-content: center; padding: 0 110px; }
 .mid-in { font-weight: 500; letter-spacing: -0.03em; }
 .dark .cap-in, .dark .mid-in { color: #161616; text-shadow: none; }
-.cap.dark { background: none; padding-bottom: 70px; }
+.cap.dark { background: linear-gradient(to top, rgba(250,250,247,0.97), rgba(250,250,247,0.85) 14%, rgba(250,250,247,0) 30%); padding-bottom: 80px; z-index: 5; }
 .blanc { background: #F4F3EF; }
 .w { display: inline-block; opacity: 0; }
 .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #F5F5F2; margin-left: 4px; opacity: 0; }
