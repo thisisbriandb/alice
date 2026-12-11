@@ -184,10 +184,12 @@ def ecran(video, start, dur, rate=1.0, track=2, masque=False, entree="bas", sort
 # puis la Terre qui s'éloigne : la caméra recule… et le premier mot sort de ce recul, grand, puis se pose.
 clip('<div class="strip" id="strip"></div>', 0.0, 0.15, track=1)
 js.append('tl.fromTo("#strip", {scaleX:0.05, opacity:0}, {scaleX:1, opacity:1, duration:0.12, ease:"expo.out"}, 0.0);')
-flashs = [("hook_mains", "hook_braise", 0.15), ("hook_cranes", "lumiere_0", 0.35), ("hook_marche", "hook_main", 0.55)]
-for voulu, repli, t in flashs:   # gen_hook.py produit les images voulues ; en attendant, on prend une image déjà là
-    img = voulu if (ROOT / f"assets/jpg/{voulu}.jpg").exists() else repli
-    photo(img, t, 0.2, zoom=(1.2, 1.02), ease="power2.out")
+img1 = "hook_mains" if (ROOT / "assets/jpg/hook_mains.jpg").exists() else "hook_braise"
+photo(img1, 0.15, 0.15, zoom=(1.2, 1.04), ease="power2.out")
+# l'évolution de l'homme : la planche de Huxley (1863) défile du gibbon jusqu'à l'homme et s'y pose
+evo = uid("evo")
+clip(f'<img id="{evo}" class="evo" src="assets/jpg/hook_evolution.jpg">', 0.3, 0.45, track=0)
+js.append(f'tl.fromTo("#{evo}", {{x:-250, scale:1.06}}, {{x:-1757, scale:1.0, duration:0.45, ease:"power3.out"}}, 0.3);')
 tid_ = uid("terre")
 clip(f'<img id="{tid_}" class="ph terre" src="assets/jpg/hook_terre.jpg">', 0.75, 0.36, cls="noir", track=0)
 js.append(f'tl.fromTo("#{tid_}", {{scale:1.8}}, {{scale:0.26, duration:0.24, ease:"expo.out"}}, 0.75);')
@@ -494,39 +496,74 @@ js.append(f'tl.to("#{lid}", {{y:-380, scale:0.55, opacity:0, duration:0.4, ease:
 # =================================================================== 1:06 le produit
 # Vraies captures d'Alice en plein cadre, serrées sur ce que dit la voix (prep_ecrans.py) ; la caméra bouge dessus
 # (le zoom est porté par la vidéo elle-même), passage d'un plan à l'autre en balayage flou.
-def plan_alice(video, start, dur, cam=(1.0, 1.06), origine="50% 50%", ease="power1.inOut", entree=True, sortie=True):
+# Les écrans d'Alice présentés comme des objets : fenêtres arrondies posées sur un fond profond, verre dépoli,
+# légère inclinaison 3D qui vit, pastilles en verre qui sortent de l'écran avec l'info clé. Pas de zoom dans l'image.
+CX, CY, CW, CH = 150, 90, 780, 975          # la fenêtre (4:5)
+clip('<div class="aurore"><i class="b1" id="aur1"></i><i class="b2" id="aur2"></i><i class="b3" id="aur3"></i></div>', 66.0, 21.2, track=1)
+js.append('tl.fromTo("#aur1", {x:-120, y:0}, {x:160, y:120, duration:21.2, ease:"sine.inOut"}, 66.0);')
+js.append('tl.fromTo("#aur2", {x:100, y:0}, {x:-180, y:-140, duration:21.2, ease:"sine.inOut"}, 66.0);')
+js.append('tl.fromTo("#aur3", {x:0, y:60}, {x:120, y:-60, duration:21.2, ease:"sine.inOut"}, 66.0);')
+VTRACK = [2, 3]
+
+
+def vitrine(video, start, dur, k, pastilles=(), incl=(-7, 5), fixe=False, sortie=True):
+    """Une capture d'Alice dans une fenêtre arrondie (vidéo à la racine, mise en forme par la classe .vitre)."""
     v = uid("v")
-    body.append(f'<video id="{v}" class="fullvid" src="assets/video/{video}.mp4" muted playsinline style="transform-origin:{origine}" '
-                f'data-start="{start:.3f}" data-duration="{dur:.3f}" data-track-index="2"></video>')
-    js.append(f'tl.fromTo("#{v}", {{scale:{cam[0]}}}, {{scale:{cam[1]}, duration:{dur}, ease:"{ease}"}}, {start});')
-    if entree:
-        balayage_entree(v, start, dx=220)
+    body.append(f'<video id="{v}" class="vitre" src="assets/video/{video}.mp4" muted playsinline '
+                f'data-start="{start:.3f}" data-duration="{dur:.3f}" data-track-index="{VTRACK[k % 2]}"></video>')
+    js.append(f'tl.fromTo("#{v}", {{y:300, rotationX:24, rotationY:{incl[0]}, scale:0.9, opacity:0, transformPerspective:2200}}, '
+              f'{{y:0, rotationX:4, scale:1, opacity:1, duration:0.7, ease:"expo.out"}}, {start:.3f});')
+    if not fixe:
+        js.append(f'tl.fromTo("#{v}", {{rotationY:{incl[0]}}}, {{rotationY:{incl[1]}, duration:{dur:.3f}, ease:"sine.inOut"}}, {start:.3f});')
+        js.append(f'tl.to("#{v}", {{rotationX:-2, duration:{dur - 0.7:.3f}, ease:"sine.inOut"}}, {start + 0.7:.3f});')
+    else:
+        js.append(f'tl.to("#{v}", {{rotationX:0, rotationY:0, duration:0.5, ease:"power2.out"}}, {start + 0.5:.3f});')
     if sortie:
-        balayage_sortie(v, start + dur, dx=-220)
+        js.append(f'tl.to("#{v}", {{y:-260, rotationX:-18, scale:0.88, opacity:0, duration:0.4, ease:"power3.in"}}, {start + dur - 0.4:.3f});')
+    for j, (html, x, y, t) in enumerate(pastilles):
+        p = uid("pa")
+        clip(f'<div class="pastille" id="{p}" style="left:{x}px;top:{y}px">{html}</div>', start, dur, cls="calque", track=6 + j)
+        js.append(f'tl.fromTo("#{p}", {{y:90, scale:0.8, opacity:0, filter:"blur(10px)"}}, '
+                  f'{{y:0, scale:1, opacity:1, filter:"blur(0px)", duration:0.6, ease:"back.out(1.6)"}}, {start + t:.3f});')
+        js.append(f'tl.to("#{p}", {{y:-24, duration:{max(dur - t - 0.6, 0.2):.3f}, ease:"sine.inOut"}}, {start + t + 0.6:.3f});')
+        if sortie:
+            js.append(f'tl.to("#{p}", {{y:-200, opacity:0, duration:0.35, ease:"power3.in"}}, {start + dur - 0.42:.3f});')
     return v
 
 
-plan_alice("e_demande", 66.0, 3.1, cam=(1.55, 1.0), origine="30% 92%", ease="power2.inOut", entree=False)   # la demande tapée, puis on recule
-plan_alice("e_reponse", 69.1, 3.5, cam=(1.0, 1.32), origine="50% 30%")      # la réponse… on pousse vers la carte à 92 %
-legende("Elle cherche les offres faites pour toi, et prépare tout.", 66.0, 6.6, taille=40, sombre=True)
-plan_alice("e_offre", 72.6, 2.6, cam=(1.0, 1.14), origine="90% 8%")          # la fiche de l'offre, vers le 92 % MATCH
-legende("L'offre, trouvée.", 72.6, 2.6, sombre=True)
-plan_alice("e_cv", 75.2, 3.0, cam=(1.0, 1.12), origine="50% 30%")
-legende("Le CV, adapté.", 75.2, 3.0, sombre=True)
-plan_alice("e_formulaire", 78.2, 3.0, cam=(1.04, 1.16), origine="35% 45%")   # les champs se remplissent
-legende("Le formulaire, rempli.", 78.2, 3.0, sombre=True)
-plan_alice("e_accord", 81.2, 3.0, cam=(1.0, 1.0))                            # la fenêtre d'accord, fixe : on clique « Vas-y »
+OK = '<b class="ok">✓</b>'
+vitrine("e_demande", 66.0, 3.1, 0, [
+    ('<span class="pk">Ta demande</span><span class="pv">« Une alternance en marketing à Lyon »</span>', 470, 820, 0.9)])
+vitrine("e_reponse", 69.1, 3.5, 1, [
+    ('<span class="pk">Offres passées en revue</span><span class="pg">214</span>', 40, 300, 0.6),
+    ('<span class="pk">Retenues pour toi</span><span class="pg vert">4</span>', 760, 650, 1.0)], incl=(6, -5))
+legende("Elle cherche les offres faites pour toi, et prépare tout.", 66.0, 6.6, taille=40)
+vitrine("e_offre", 72.6, 2.6, 0, [
+    ('<span class="pg vert">92 %</span><span class="pk">correspond à ton profil</span>', 650, 230, 0.5)])
+legende("L'offre, trouvée.", 72.6, 2.6)
+vitrine("e_cv", 75.2, 3.0, 1, [
+    (f'<span class="pv">{OK} CV adapté · PDF</span>', 30, 380, 0.5),
+    (f'<span class="pv">{OK} Lettre signée</span>', 700, 560, 0.8)], incl=(6, -4))
+legende("Le CV, adapté.", 75.2, 3.0)
+vitrine("e_formulaire", 78.2, 3.0, 0, [
+    (f'<span class="pk">Formulaire</span><span class="pv">{OK} 7 champs sur 7</span>', 640, 760, 0.6)])
+legende("Le formulaire, rempli.", 78.2, 3.0)
+vitrine("e_accord", 81.2, 3.0, 1, fixe=True)
+# le bouton « Vas-y » de la fenêtre d'accord, reporté dans la vitrine (cadre 1080 → 780)
+f = CW / 1080
+gx, gy, gw, gh = CX + 744 * f, CY + 878 * f, 226 * f, 88 * f
 ak = uid("ak")
-clip(f'<div class="glow" id="{ak}g" style="left:744px;top:878px;width:226px;height:88px"></div>'
-     f'<svg class="cur big" id="{ak}c" style="left:880px;top:925px" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>',
-     81.2, 3.0, cls="calque", track=4)
+clip(f'<div class="glow" id="{ak}g" style="left:{gx:.0f}px;top:{gy:.0f}px;width:{gw:.0f}px;height:{gh:.0f}px"></div>'
+     f'<svg class="cur big" id="{ak}c" style="left:{gx + gw * 0.62:.0f}px;top:{gy + gh * 0.55:.0f}px" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>',
+     81.2, 3.0, cls="calque", track=6)
 js.append(f'tl.fromTo("#{ak}g", {{opacity:0, scale:1.3}}, {{opacity:1, scale:1, duration:0.4, ease:"expo.out"}}, 82.6);')
 js.append(f'tl.fromTo("#{ak}c", {{x:200, y:260, opacity:0}}, {{x:0, y:0, opacity:1, duration:0.7, ease:"power2.inOut"}}, 82.8);')
 js.append(f'tl.to("#{ak}c", {{scale:0.85, duration:0.07, yoyo:true, repeat:1}}, 83.6);')
 js.append(f'tl.to("#{ak}g", {{scale:1.15, opacity:0, duration:0.35}}, 83.65);')
-legende("Tout est prêt.", 81.2, 1.4, sombre=True)
-legende("Rien ne part sans ton accord.", 82.6, 1.6, sombre=True)
-plan_alice("e_envoye", 84.2, 3.0, cam=(1.0, 1.12), origine="50% 25%", sortie=False)
+legende("Tout est prêt.", 81.2, 1.4)
+legende("Rien ne part sans ton accord.", 82.6, 1.6)
+vitrine("e_envoye", 84.2, 3.0, 0, [
+    (f'<span class="pv">{OK} Candidature envoyée</span><span class="pk">Atelier Nord · à l\'instant</span>', 560, 300, 0.5)], sortie=False)
 blc = uid("blc")
 clip(f'<div id="{blc}" class="blanc"></div>', 86.6, 1.4, track=6)
 js.append(f'tl.fromTo("#{blc}", {{opacity:0}}, {{opacity:1, duration:0.6}}, 86.6);')
@@ -594,6 +631,7 @@ body { background: #000; }
 .pp i { display: block; width: 14px; height: 46px; background: #141018; border-radius: 3px; }
 .mid2 { display: flex; align-items: center; justify-content: flex-start; }
 .glide { white-space: nowrap; font-weight: 500; letter-spacing: -0.03em; line-height: 1.25; text-shadow: 0 2px 16px rgba(0,0,0,0.6); }
+.evo { position: absolute; left: 0; top: 0; height: 1350px; width: auto; max-width: none; transform-origin: 80% 50%; }
 .terre { -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 72%); mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 72%); }
 .carteFr { background: radial-gradient(ellipse at 50% 40%, #1a2230, #07090d 75%); }
 .carte { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -627,6 +665,23 @@ body { background: #000; }
 .msg { margin-top: 18px; padding: 18px 20px; border-radius: 12px; border: 1.5px dashed #d6d6d6; color: #aaa; font-style: italic; font-size: 24px; }
 .fullvid { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; object-fit: cover; z-index: 1; }
 .calque { z-index: 3; }
+.aurore { background: #0B0F0E; }
+.aurore i { position: absolute; border-radius: 50%; filter: blur(90px); }
+.aurore .b1 { left: -150px; top: 60px; width: 760px; height: 760px; background: rgba(47,191,134,0.42); }
+.aurore .b2 { right: -200px; top: 420px; width: 820px; height: 820px; background: rgba(90,140,255,0.30); }
+.aurore .b3 { left: 200px; bottom: -260px; width: 700px; height: 600px; background: rgba(255,170,120,0.22); }
+.vitre { position: absolute; left: 150px; top: 90px; width: 780px; height: 975px; object-fit: cover; z-index: 1; border-radius: 34px;
+         box-shadow: 0 0 0 1px rgba(255,255,255,0.55), 0 0 0 9px rgba(255,255,255,0.10), 0 50px 120px rgba(0,0,0,0.55), 0 0 80px rgba(47,191,134,0.18); }
+.pastille { position: absolute; display: flex; flex-direction: column; gap: 6px; padding: 22px 30px; border-radius: 28px; color: #fff;
+            background: linear-gradient(135deg, rgba(28,36,33,0.62), rgba(12,16,15,0.48)); backdrop-filter: blur(24px) saturate(1.5);
+            -webkit-backdrop-filter: blur(22px) saturate(1.6); border: 1.5px solid rgba(255,255,255,0.32);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.35); }
+.pastille .pk { font-size: 24px; opacity: 0.85; }
+.pastille .pv { font-size: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.pastille .pg { font-size: 76px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.pastille .vert, .pastille .ok { color: #7CF0BE; }
+.pastille .ok { margin-right: 8px; }
+
 .glow { position: absolute; border-radius: 30px; box-shadow: 0 0 0 5px #2FBF86, 0 0 50px 14px rgba(47,191,134,0.65); }
 .cur.big { width: 64px; height: 64px; right: auto; bottom: auto; }
 .lueur { position: absolute; left: 190px; top: 175px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(47,191,134,0.35), rgba(47,191,134,0) 65%); }
