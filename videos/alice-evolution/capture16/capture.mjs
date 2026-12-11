@@ -72,7 +72,6 @@ async function scene(name, run) {
   fs.writeFileSync(path.join(tmp, "list.txt"), list);
   const webm = path.join(OUT, `${name}.webm`), mp4 = path.join(OUT, `${name}.mp4`);
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", path.join(tmp, "list.txt"), "-vf", `fps=30,scale=${W * DSF}:${H * DSF}`, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "slow", "-movflags", "+faststart", "-an", mp4]);
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", mp4, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "24", "-row-mt", "1", "-deadline", "good", "-cpu-used", "4", "-an", webm]);
   const ss = (startAt - frames[0]?.t) / 1000;
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(`${name}: ${webm} (trim ${ss.toFixed(2)}s)`, errors.length ? "\n  issues: " + errors.join("\n  ") : "");
@@ -155,6 +154,6 @@ const SCENES = {
 };
 
 const wanted = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SCENES);
-for (const n of wanted) await scene(n, SCENES[n]);
+for (const n of wanted) { await scene(n, SCENES[n]); fs.writeFileSync(path.join(OUT, "boxes.json"), JSON.stringify(BOXES, null, 1)); }
 fs.writeFileSync(path.join(OUT, "boxes.json"), JSON.stringify(BOXES, null, 1));
 stopSseServer();
