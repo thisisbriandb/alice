@@ -644,7 +644,7 @@ body { background: #000; }
 .mid-in { font-weight: 500; letter-spacing: -0.03em; }
 .dark .cap-in, .dark .mid-in { color: #161616; text-shadow: none; }
 .cap.dark { background: linear-gradient(to top, rgba(250,250,247,0.97), rgba(250,250,247,0.85) 14%, rgba(250,250,247,0) 30%); padding-bottom: 80px; z-index: 5; }
-.blanc { background: #F4F3EF; }
+.blanc { position: absolute; inset: 0; background: #F4F3EF; }
 .w { display: inline-block; opacity: 0; }
 .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #F5F5F2; margin-left: 4px; opacity: 0; }
 /* collage */
