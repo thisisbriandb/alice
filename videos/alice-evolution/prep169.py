@@ -64,10 +64,30 @@ await p.goto('file://{OUT / "barre.html"}');await p.evaluate(()=>document.fonts.
                    check=True, env={**__import__("os").environ, "NODE_PATH": subprocess.check_output(["npm", "root", "-g"], text=True).strip()})
     (OUT / "barre.html").unlink()
 
+# quand la découpe sort de l'écran, sa place reste vide dans la fenêtre (instant en s depuis le début du plan)
+TROU = {"demande": 1.0, "formulaire": 1.5}
+# (le formulaire : la pastille « Alice » du coin part aussi — on vide jusqu'au coin bas droit)
+MARGE = {"demande": 4, "formulaire": 30}   # px CSS : l'ombre de l'élément part avec lui
+
+
+def couleur_fond(src, t, crop):
+    """Couleur de la page juste à gauche de la zone découpée (pour boucher le trou)."""
+    from PIL import Image
+    tmp = OUT / "_f.png"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(src), "-frames:v", "1", str(tmp)], check=True)
+    px = Image.open(tmp).convert("RGB").getpixel((int((crop[0] - 40) * K), int((crop[1] + crop[3] / 2) * K)))
+    tmp.unlink()
+    return "0x%02X%02X%02X" % px
+
+
 meta = {}
 for nom, (src, parts, crop) in PLANS.items():
     f = morceaux(parts)
     f[-1] = f[-1].replace("[v]", "[c]")
+    if nom in TROU:
+        q, M = 1920 / 1536, MARGE[nom]
+        col = couleur_fond(C / f"{src}.mp4", parts[0][0] + TROU[nom], crop)
+        f.append(f"[c]drawbox=x={(crop[0] - M) * q:.0f}:y={(crop[1] - M) * q:.0f}:w={(1536 - crop[0] + M if nom == 'formulaire' else crop[2] + 2 * M) * q:.0f}:h={(864 - crop[1] + M if nom == 'formulaire' else crop[3] + 2 * M) * q:.0f}:color={col}:t=fill:enable='gte(t,{TROU[nom]})'[c]")
     f.append(f"[1:v]scale=1920:{BARRE_H}[b];[b][c]vstack=shortest=1[v]")
     enc(C / f"{src}.mp4", f, OUT / f"a_{nom}.mp4", extra=["-loop", "1", "-t", "20", "-i", str(barre)])
     enc(C / f"{src}.mp4", morceaux(parts, crop), OUT / f"p_{nom}.mp4")

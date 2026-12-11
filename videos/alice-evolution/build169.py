@@ -557,7 +557,7 @@ def fenetre(nom, start, dur, k, pop=None, pastilles=(), sortie=True):
 
 
 OK = '<b class="ok">✓</b>'
-fenetre("demande", 66.0, 3.1, 0, pop=(385, 680, 1150, 0.8))
+fenetre("demande", 66.0, 3.1, 0, pop=(240, 400, 1440, 0.8))
 fenetre("reponse", 69.1, 3.5, 1, pop=(1080, 230, 780, 1.1), pastilles=[
     ('<span class="pk">Offres passées en revue</span><span class="pg">214</span>', 70, 520, 0.6),
     ('<span class="pk">Retenues pour toi</span><span class="pg vert">4</span>', 1560, 520, 1.5)])
