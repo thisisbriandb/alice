@@ -1,0 +1,7 @@
+.rec-*/
+ext/frames/
+ext/frames.txt
+ext/*.log
+ext/filled.png
+*.webm
+*.png

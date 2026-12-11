@@ -1,0 +1,10 @@
+import { chromium } from "/opt/node22/lib/node_modules/playwright/index.mjs";
+import { installMock, stopSseServer } from "./mock-api.mjs";
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1920, height: 1080 } });
+await installMock(ctx, { scene: "canvas" });
+await ctx.addInitScript(() => { localStorage.setItem("alice_session", JSON.stringify({ token: "demo", expires_at: "2099-01-01T00:00:00Z", email: "c@e.fr" })); localStorage.setItem("candidate_id", "demo-cand"); });
+const p = await ctx.newPage();
+await p.goto("http://localhost:3100/dashboard"); await p.waitForTimeout(5000);
+console.log(await p.evaluate(() => { const e = document.querySelector('[class*="border-[#006045]"]'); if (!e) return "none"; const s = getComputedStyle(e); return [e.className, s.borderTopWidth, s.borderTopStyle, s.borderTopColor, s.boxShadow, s.backgroundColor].join(" | "); }));
+await b.close(); stopSseServer();
