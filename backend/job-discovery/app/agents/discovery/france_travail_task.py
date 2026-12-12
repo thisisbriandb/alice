@@ -339,6 +339,10 @@ async def reclassify_contacts(batch: int = 500) -> dict:
             .where(JobPosting.apply_channel.in_([
                 ApplyChannel.EMAIL, ApplyChannel.EXTERNAL_LINK, ApplyChannel.UNKNOWN,
             ]))
+            # Le stock ancien a été repassé : chaque jour, les nouvelles
+            # seulement. Relire les mêmes 5 000 annonces entières chaque matin
+            # coûtait de la sortie réseau pour rien.
+            .where(JobPosting.first_seen_at >= datetime.now(timezone.utc) - timedelta(days=2))
             .limit(batch)
         )).scalars().all()
 

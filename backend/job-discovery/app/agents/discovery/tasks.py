@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 
 from celery.signals import worker_ready
 from sqlalchemy import func, select, update
-from sqlalchemy.orm import defer
+from sqlalchemy.orm import load_only
 from sqlalchemy.orm.attributes import set_committed_value
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
@@ -527,6 +527,38 @@ def _protected(app: Application) -> bool:
     return app.status in _LOCKED_STATUSES or bool(meta.get("cover_letter") or meta.get("tailored_cv"))
 
 
+#: Colonnes d'une offre que lit le matching (voir evaluate_match).
+MATCH_COLUMNS = (
+    "id", "title", "location", "contract_type", "remote_policy", "tech_stack",
+    "description_parsed", "first_seen_at", "company_id",
+)
+
+
+def _passes_without_text(candidate, job, criteria, company_name, spread) -> bool:
+    try:
+        match = evaluate_match(
+            candidate, job, job.description_parsed, criteria,
+            company_name=company_name,
+            school_clue=spread.get((company_name or "").strip().lower()),
+        )
+    except Exception:  # noqa: BLE001 — la passe principale le journalise
+        return True
+    return match.accepted and match.score >= settings.match_min_score
+
+
+async def _load_excerpts(session, jobs: list, chunk: int = 500) -> None:
+    """Pose sur chaque offre le début de son texte, lu en une requête par lot."""
+    by_id = {job.id: job for job in jobs}
+    ids = list(by_id)
+    excerpt = func.substr(JobPosting.description_raw, 1, DESCRIPTION_EXCERPT)
+    for i in range(0, len(ids), chunk):
+        part = ids[i:i + chunk]
+        for job_id, text in (await session.execute(
+            select(JobPosting.id, excerpt).where(JobPosting.id.in_(part))
+        )).all():
+            set_committed_value(by_id[job_id], "description_raw", text)
+
+
 async def _match_candidate_to_existing_jobs(candidate_id):
     """
     (Re)score a candidate against every active, qualified posting.
@@ -545,13 +577,13 @@ async def _match_candidate_to_existing_jobs(candidate_id):
 
         # Company is joined explicitly: `JobPosting.company` is a lazy
         # relationship and touching it from here would raise MissingGreenlet.
-        # Tout le stock actif est relu : le texte complet des annonces en
-        # ferait des dizaines de Mo à chaque passe. Le matching n'en lit que
-        # le début (langue, indices), on ne transfère que lui.
-        excerpt = func.substr(JobPosting.description_raw, 1, DESCRIPTION_EXCERPT).label("excerpt")
+        # Tout le stock actif est relu à chaque passe (recherche d'Alice,
+        # profil modifié, renotation du matin) : c'était l'essentiel de la
+        # sortie réseau de la base. On ne lit donc que les colonnes que le
+        # matching consulte, sans le texte de l'annonce.
         result = await session.execute(
-            select(JobPosting, Company.name, excerpt)
-            .options(defer(JobPosting.description_raw))
+            select(JobPosting, Company.name)
+            .options(load_only(*(getattr(JobPosting, c) for c in MATCH_COLUMNS)))
             .join(Company, JobPosting.company_id == Company.id)
             .where(JobPosting.status == PostingStatus.ACTIVE)
             .where(JobPosting.description_parsed.is_not(None))
@@ -559,8 +591,8 @@ async def _match_candidate_to_existing_jobs(candidate_id):
             .where(JobPosting.external_id.not_like(f"{IMPORT_PREFIX}%"))
         )
         rows = []
-        for job, company_name, text in result.all():
-            set_committed_value(job, "description_raw", text)
+        for job, company_name in result.all():
+            set_committed_value(job, "description_raw", None)
             rows.append((job, company_name))
 
         # Un employeur qui recrute des alternants dans 4 métiers ou plus est
@@ -568,6 +600,14 @@ async def _match_candidate_to_existing_jobs(candidate_id):
         spread = school_spread_clues(
             (job.title, company_name, job.contract_type) for job, company_name in rows
         )
+
+        # Le texte ne sert qu'à écarter (langue, indices d'école) : une offre
+        # écartée sans lui l'est aussi avec. Son début n'est lu que pour les
+        # offres qui passent sans lui, une petite part du stock.
+        await _load_excerpts(session, [
+            job for job, company_name in rows
+            if _passes_without_text(candidate, job, criteria, company_name, spread)
+        ])
 
         existing_result = await session.execute(
             select(Application).where(Application.candidate_id == candidate.id)
@@ -644,6 +684,12 @@ async def _match_candidate_to_existing_jobs(candidate_id):
                 if not (_protected(current) and status == ApplicationStatus.PENDING):
                     current.status = status
                 current.match_score = match.score
+                # Rien n'a bougé : pas de réécriture. Chaque passe réécrivait
+                # la métadonnée de toutes les candidatures (seule la date
+                # changeait), ce qui gonflait la base.
+                if (current.metadata_json or {}).get("match") == metadata["match"]:
+                    kept += 1
+                    continue
                 # Fusion, jamais remplacement : la métadonnée porte aussi le
                 # dossier préparé (CV adapté, lettre), la frise et la relance.
                 # L'écraser à chaque re-notation effaçait chaque matin le
