@@ -2,3 +2,4 @@ out/
 .hyperframes/
 node_modules/
 audio/*.wav
+audio/*.mp3
