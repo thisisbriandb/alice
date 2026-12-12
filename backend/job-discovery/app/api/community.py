@@ -16,6 +16,7 @@ employeur anonyme n'est pas listé : une ligne « Employeur non précisé » ne
 dit rien à qui parcourt la liste.
 """
 
+import asyncio
 import re
 import time
 import unicodedata
@@ -25,7 +26,9 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel
-from sqlalchemy import or_, select
+from sqlalchemy import func, or_, select
+from sqlalchemy.orm import load_only
+from sqlalchemy.orm.attributes import set_committed_value
 
 from app.agents.application.feasibility import apply_mode
 from app.agents.discovery.aggregators import ATTRIBUTION, NOT_STUDENT, listing_kind, via_school
@@ -262,13 +265,27 @@ def dedup_key(offer: CommunityOffer) -> tuple[str, str, str]:
 NOT_REPUBLISHED = ("taleez:", "lba:", "werecruit:")
 
 _cache: dict[str, tuple[float, CommunityList]] = {}
+#: Plusieurs visiteurs à l'expiration du cache : un seul chargement.
+_cache_lock = asyncio.Lock()
+
+#: Colonnes d'une offre lues pour la liste (voir to_offer, apply_mode).
+_OFFER_COLUMNS = (
+    "id", "external_id", "title", "location", "contract_type", "remote_policy",
+    "tech_stack", "description_parsed", "first_seen_at", "source_url", "apply_url",
+    "apply_channel", "contact_json",
+)
 
 
 async def load_offers(now: datetime | None = None) -> CommunityList:
     now = now or datetime.now(timezone.utc)
     async with async_session() as session:
+        # Jusqu'à 24 000 offres à chaque expiration du cache : seules les
+        # colonnes affichées, et le début du texte (indices « débutant »,
+        # « école »), jamais l'annonce entière.
+        excerpt = func.substr(JobPosting.description_raw, 1, 4000).label("excerpt")
         rows = (await session.execute(
-            select(JobPosting, Company.name)
+            select(JobPosting, Company.name, excerpt)
+            .options(load_only(*(getattr(JobPosting, c) for c in _OFFER_COLUMNS)))
             .join(Company, JobPosting.company_id == Company.id)
             .where(JobPosting.status == PostingStatus.ACTIVE)
             .where(JobPosting.external_id.not_like(f"{IMPORT_PREFIX}%"))
@@ -300,7 +317,9 @@ async def load_offers(now: datetime | None = None) -> CommunityList:
 
     # Les offres d'Alice d'abord : à doublon égal, c'est la version où elle
     # sait postuler (ou dont la source d'origine est connue) qui reste.
-    candidates = [to_offer(job, name, now) for job, name in rows]
+    for job, _name, text in rows:
+        set_committed_value(job, "description_raw", text)
+    candidates = [to_offer(job, name, now) for job, name, _text in rows]
     candidates += [listing_to_offer(l, now) for l in listings]
 
     offers: list[CommunityOffer] = []
@@ -340,9 +359,13 @@ async def cached_offers() -> CommunityList:
     hit = _cache.get("all")
     if hit and time.monotonic() - hit[0] < CACHE_TTL:
         return hit[1]
-    data = await load_offers()
-    _cache["all"] = (time.monotonic(), data)
-    return data
+    async with _cache_lock:
+        hit = _cache.get("all")
+        if hit and time.monotonic() - hit[0] < CACHE_TTL:
+            return hit[1]
+        data = await load_offers()
+        _cache["all"] = (time.monotonic(), data)
+        return data
 
 
 def _filter(data: CommunityList, kinds: tuple[str, ...]) -> CommunityList:
