@@ -463,7 +463,6 @@ async def _qualify_and_match_all():
                             ),
                             match_score=score,
                             metadata_json={
-                                "qualification": parsed_data,
                                 "match": result.to_metadata(),
                                 "matched_at": datetime.now(timezone.utc).isoformat(),
                             }
@@ -664,7 +663,6 @@ async def _match_candidate_to_existing_jobs(candidate_id):
                 else ApplicationStatus.PENDING
             )
             metadata = {
-                "qualification": job.description_parsed,
                 "match": match.to_metadata(),
                 "matched_at": datetime.now(timezone.utc).isoformat(),
             }
