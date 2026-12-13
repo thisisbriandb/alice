@@ -31,6 +31,7 @@ from app.api.optout import router as optout_router
 from app.api.billing import router as billing_router
 from app.api.signature_sessions import router as signature_sessions_router
 from app.api.community import router as community_router
+from app.api.waitlist import router as waitlist_router
 from app.billing import LimitReached
 
 logging.basicConfig(
@@ -85,12 +86,18 @@ async def lifespan(app: FastAPI):
             await conn.run_sync(Base.metadata.create_all)
         logger.info("Database tables created (debug mode)")
 
-    async with engine.begin() as conn:
-        for statement in _PENDING_COLUMNS:
-            try:
-                await conn.execute(text(statement))
-            except Exception as e:  # noqa: BLE001 — never block startup on DDL
-                logger.warning("Schema bridge failed (%s): %s", statement, e)
+    # Base injoignable (quota Supabase dépassé, panne) : l'API démarre
+    # quand même. Les routes qui n'en ont pas besoin, comme la liste
+    # d'attente, continuent de répondre.
+    try:
+        async with engine.begin() as conn:
+            for statement in _PENDING_COLUMNS:
+                try:
+                    await conn.execute(text(statement))
+                except Exception as e:  # noqa: BLE001 — never block startup on DDL
+                    logger.warning("Schema bridge failed (%s): %s", statement, e)
+    except Exception as e:  # noqa: BLE001
+        logger.error("Base injoignable au démarrage : %s", e)
 
     yield
 
@@ -164,6 +171,7 @@ app.include_router(optout_router, prefix="/api")
 app.include_router(billing_router, prefix="/api")
 app.include_router(signature_sessions_router, prefix="/api")
 app.include_router(community_router, prefix="/api")
+app.include_router(waitlist_router, prefix="/api")
 
 
 @app.get("/health")
