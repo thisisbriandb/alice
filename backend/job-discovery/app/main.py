@@ -136,6 +136,27 @@ if not settings.debug and "localhost" in settings.frontend_url:
         settings.frontend_url,
     )
 
+#: Liste d'attente : seules ces routes répondent quand WAITLIST_MODE est actif.
+_WAITLIST_OPEN = ("/api/liste-attente", "/api/community", "/health")
+
+
+@app.middleware("http")
+async def _waitlist_gate(request: Request, call_next):
+    """
+    Accès fermé (WAITLIST_MODE=true) : connexion, tableau de bord, chat…
+    répondent 503, même appelés directement sans passer par le site. Déclaré
+    avant CORS pour que la réponse porte ses en-têtes.
+    """
+    path = request.url.path
+    if (settings.waitlist_mode and request.method != "OPTIONS"
+            and not path.startswith(_WAITLIST_OPEN)):
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "Alice ouvre ses places par vagues : inscris-toi sur la liste d'attente."},
+        )
+    return await call_next(request)
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,

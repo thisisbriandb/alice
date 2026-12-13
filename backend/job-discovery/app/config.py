@@ -221,6 +221,8 @@ class Settings(BaseSettings):
     notify_from_name: str = "Alice"
     #: Reçoit les inscriptions à la liste d'attente (voir app/api/waitlist.py).
     waitlist_to: str = ""
+    #: Accès fermé : seules la liste d'attente et la page Communauté répondent.
+    waitlist_mode: bool = False
     #: Expéditeur des candidatures, affiché « Prénom Nom via Alice ». Les
     #: réponses du recruteur vont au candidat (Reply-To).
     application_from_email: str = ""
