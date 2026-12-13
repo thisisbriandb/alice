@@ -30,8 +30,13 @@ if host.startswith("db.") and host.endswith(".supabase.co"):
     sys.exit(1)
 EOF
     echo "[start] migrations de la base…"
-    alembic upgrade head
-    echo "[start] migrations à jour — API sur le port ${PORT:-8000}"
+    # Base injoignable : l'API démarre quand même (liste d'attente, pages
+    # sans base) ; les migrations repasseront au prochain démarrage.
+    if alembic upgrade head; then
+      echo "[start] migrations à jour — API sur le port ${PORT:-8000}"
+    else
+      echo "[start] ATTENTION : migrations impossibles (base injoignable ?) — API démarrée sans elles" >&2
+    fi
     # 0.0.0.0, pas « :: » : asyncio ouvre « :: » en IPv6 seul
     # (IPV6_V6ONLY), et le healthcheck de Railway arrive en IPv4.
     exec uvicorn app.main:app --host 0.0.0.0 --port "${PORT:-8000}" \

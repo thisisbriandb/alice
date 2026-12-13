@@ -31,6 +31,7 @@ from app.api.optout import router as optout_router
 from app.api.billing import router as billing_router
 from app.api.signature_sessions import router as signature_sessions_router
 from app.api.community import router as community_router
+from app.api.waitlist import router as waitlist_router
 from app.billing import LimitReached
 
 logging.basicConfig(
@@ -85,12 +86,18 @@ async def lifespan(app: FastAPI):
             await conn.run_sync(Base.metadata.create_all)
         logger.info("Database tables created (debug mode)")
 
-    async with engine.begin() as conn:
-        for statement in _PENDING_COLUMNS:
-            try:
-                await conn.execute(text(statement))
-            except Exception as e:  # noqa: BLE001 — never block startup on DDL
-                logger.warning("Schema bridge failed (%s): %s", statement, e)
+    # Base injoignable (quota Supabase dépassé, panne) : l'API démarre
+    # quand même. Les routes qui n'en ont pas besoin, comme la liste
+    # d'attente, continuent de répondre.
+    try:
+        async with engine.begin() as conn:
+            for statement in _PENDING_COLUMNS:
+                try:
+                    await conn.execute(text(statement))
+                except Exception as e:  # noqa: BLE001 — never block startup on DDL
+                    logger.warning("Schema bridge failed (%s): %s", statement, e)
+    except Exception as e:  # noqa: BLE001
+        logger.error("Base injoignable au démarrage : %s", e)
 
     yield
 
@@ -129,6 +136,27 @@ if not settings.debug and "localhost" in settings.frontend_url:
         settings.frontend_url,
     )
 
+#: Liste d'attente : seules ces routes répondent quand WAITLIST_MODE est actif.
+_WAITLIST_OPEN = ("/api/liste-attente", "/api/community", "/health")
+
+
+@app.middleware("http")
+async def _waitlist_gate(request: Request, call_next):
+    """
+    Accès fermé (WAITLIST_MODE=true) : connexion, tableau de bord, chat…
+    répondent 503, même appelés directement sans passer par le site. Déclaré
+    avant CORS pour que la réponse porte ses en-têtes.
+    """
+    path = request.url.path
+    if (settings.waitlist_mode and request.method != "OPTIONS"
+            and not path.startswith(_WAITLIST_OPEN)):
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "Alice ouvre ses places par vagues : inscris-toi sur la liste d'attente."},
+        )
+    return await call_next(request)
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
@@ -164,6 +192,7 @@ app.include_router(optout_router, prefix="/api")
 app.include_router(billing_router, prefix="/api")
 app.include_router(signature_sessions_router, prefix="/api")
 app.include_router(community_router, prefix="/api")
+app.include_router(waitlist_router, prefix="/api")
 
 
 @app.get("/health")
