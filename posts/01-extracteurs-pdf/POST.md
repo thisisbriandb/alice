@@ -1,12 +1,12 @@
 # Post LinkedIn 01 : extracteurs PDF
 
-Format : une seule image animée, 1080×1350.
-- `image.mp4` : à publier sur LinkedIn (14 s, sans son)
-- `image.gif` : variante légère (810 px)
-- `image.png` : image fixe finale
+Deux scènes animées, 1080×1350 :
+- `pipeline.mp4` / `.png` : le pipeline RAG, Parsing entouré, « Which tool? » (12 s)
+- `resultats.mp4` / `.png` : le tableau PyMuPDF / GROBID / Docling (13 s)
+- `post.mp4` : les deux à la suite (25 s)
 
-Régénérer : `node image.mjs` (Playwright + ffmpeg).
-Identité : Geist + Geist Mono, blanc, noir, un seul accent orange #FF4D00, icônes Lucide (ISC) tracées à l'écran.
+Régénérer : `node build.mjs` (Playwright + ffmpeg).
+Identité : Geist en poids légers, blanc, noir, gris, un seul accent bleu encre #2554F0, icônes Lucide (ISC) tracées à l'écran, pas d'encadrés.
 Chiffres : biblio/rag/CHOIX_TECHNIQUES.md § 1 (235 articles, XML éditeur comme référence).
 
 ## Texte
