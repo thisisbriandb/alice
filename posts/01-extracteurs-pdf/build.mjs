@@ -24,8 +24,8 @@ const slides = [
   // 1 — accroche
   () => `
     <div class="top">${icon('file-text', 96)}</div>
-    <h1 class="xl">The tool that recovered the most text from our PDFs was the <u>worst</u> of the three.</h1>
-    <p class="sub">235 scientific articles. 3 extractors. 1 surprise.</p>`,
+    <h1 class="xl">Which PDF extractor should you choose for your RAG?</h1>
+    <p class="sub">On our benchmark, the one that recovered the most text was the <u>worst</u> of the three.</p>`,
 
   // 2 — protocole
   () => `
@@ -90,10 +90,19 @@ const slides = [
     <p class="sub">It now runs our quality checks, where its speed is a real asset.</p>
     <div class="chip">${icon('zap', 32, 1.5)}0.003 s per page</div>`,
 
-  // 9 — question
+  // 9 — guide de choix
+  () => `
+    <p class="kicker">So, which one?</p>
+    <div class="pair tight">
+      <div>${icon('list-tree', 56)}<h2>Docling</h2><p>When you need structure: headings, tables, numbers. The RAG case.</p></div>
+      <div>${icon('zap', 56)}<h2>PyMuPDF</h2><p>When you need speed: quality checks, triage, large volumes.</p></div>
+    </div>
+    <p class="sub">Either way: test on your own documents, against a ground truth.</p>`,
+
+  // 10 — question
   () => `
     <div class="top">${icon('message-circle-question', 96)}</div>
-    <h1 class="xl">How do you choose a PDF extractor?</h1>
+    <h1 class="xl">Which one do you use, and why?</h1>
     <p class="sub">Tell me in the comments.</p>`,
 ];
 
@@ -111,6 +120,7 @@ html,body{width:${W}px;height:${H}px;background:#fff;color:#000;font-family:Geis
 h1{font-weight:600;letter-spacing:-.035em;line-height:1.02}
 h1.xl{font-size:96px} h1.l{font-size:104px}
 h1 u{text-decoration-thickness:6px;text-underline-offset:12px}
+.sub u{text-decoration-thickness:3px;text-underline-offset:8px;color:#000}
 .sub{font-size:40px;line-height:1.3;color:#4a4a4a;letter-spacing:-.01em;max-width:860px}
 .lead{font-size:52px;font-weight:500;letter-spacing:-.02em}
 .muted{color:#9a9a9a}
@@ -133,6 +143,7 @@ h1 u{text-decoration-thickness:6px;text-underline-offset:12px}
 .pair>div{padding:56px 0;border-top:1px solid #000}
 .pair>div:last-child{border-bottom:1px solid #000}
 .pair h2{font-size:72px;font-weight:600;letter-spacing:-.035em;margin:32px 0 12px}
+.pair.tight>div{padding:40px 0}.pair.tight h2{font-size:60px;margin:24px 0 10px}
 .pair p{font-size:40px;color:#4a4a4a;line-height:1.3;letter-spacing:-.01em}
 .speed{display:flex;align-items:flex-end;gap:48px;padding-bottom:48px;border-bottom:1px solid #000}
 .speed>div:not(.vs){display:flex;flex-direction:column;gap:16px}

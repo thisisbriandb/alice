@@ -1,13 +1,15 @@
 # Post LinkedIn 01 : extracteurs PDF
 
-Format : carrousel (document PDF) → `carrousel.pdf`. Slides seules : `slides/01.png` … `09.png` (1080×1350).
+Format : carrousel (document PDF) → `carrousel.pdf`. Slides seules : `slides/01.png` … `10.png` (1080×1350).
 Régénérer : `node build.mjs` (Playwright requis).
 
 Identité : Geist + Geist Mono, noir sur blanc, filets fins 1 px, icônes Lucide au trait fin (licence ISC).
 
 ## Texte
 
-The tool that recovered the most text from our PDFs was the worst of the three.
+Which PDF extractor should you choose for your RAG?
+
+On our benchmark, the one that recovered the most text was the worst of the three.
 
 On 235 scientific articles, I compared three PDF extractors against the publisher's XML version, used as ground truth.
 
@@ -27,4 +29,6 @@ The lesson: "text recovered" is the wrong metric. Measure what your use case act
 
 PyMuPDF didn't go away. It now runs our quality checks, where its speed is a real asset.
 
-How do you choose a PDF extractor?
+So: Docling when you need structure, PyMuPDF when you need speed. And either way, test on your own documents against a ground truth.
+
+Which one do you use, and why?
